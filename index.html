@@ -1,0 +1,4868 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lollypop Fashion</title>
+<style>
+:root{--p:#ff2f7d;--p2:#ff5a9d;--dark:#101522;--bg:#f6f7fb;--muted:#7b8495;--line:#edf0f5;--green:#19a974}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:#18202f}button,input{font:inherit}
+.hidden{display:none!important}.app{min-height:100vh;display:flex}.side{position:fixed;inset:0 auto 0 0;width:245px;background:var(--dark);color:#fff;padding:20px 15px;z-index:20;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;padding:5px 8px 27px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--p),#ff1264);display:grid;place-items:center;font-weight:900}.brand b{font-size:16px}.brand small{display:block;color:#9da5b5;margin-top:2px}
+.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#cbd1dc;text-align:left;padding:12px;border-radius:12px;display:flex;gap:11px;align-items:center;font-weight:650}.nav button.active,.nav button:hover{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff}
+.user{margin-top:auto;background:#1b2130;border:1px solid #2b3241;border-radius:15px;padding:12px}.userline{display:flex;gap:9px;align-items:center}.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--p);display:grid;place-items:center;font-weight:900}.user small{display:block;color:#9da5b5}
+.main{margin-left:245px;width:calc(100% - 245px)}.top{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 27px;gap:14px;position:sticky;top:0;z-index:10}.menu{display:none;border:0;background:none;font-size:23px}.search{width:min(570px,50vw);background:#f6f7fb;border:1px solid var(--line);border-radius:13px;padding:12px 15px;outline:0}.right{margin-left:auto;display:flex;align-items:center;gap:12px}.round{border:0;width:40px;height:40px;border-radius:50%;background:#f7f8fb}.profile{border-left:1px solid var(--line);padding-left:13px;display:flex;gap:9px;align-items:center}.profile small{display:block;color:var(--muted)}
+.content{padding:27px}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.heading h1{margin:0;font-size:28px}.heading p{margin:5px 0;color:var(--muted)}.date{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px #18202f0b}.kpi{padding:16px}.kpihead{display:flex;justify-content:space-between;color:#596274;font-size:13px}.ki{width:39px;height:39px;border-radius:12px;background:#fff0f6;color:var(--p);display:grid;place-items:center}.kpi strong{display:block;font-size:21px;margin-top:11px}.kpi small{color:var(--muted)}
+.row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:15px;margin-top:17px}.panel{padding:19px}.panel h3{margin:0;font-size:17px}.sub{color:var(--muted);font-size:12px;margin-top:4px}.chart{height:215px;margin-top:18px;display:flex;align-items:flex-end;gap:9px;padding:10px 3px;border-bottom:1px solid var(--line);background:linear-gradient(#fff,#fff7fa)}.bar{flex:1;background:linear-gradient(#ff8db7,var(--p));border-radius:7px 7px 0 0}
+.donutbox{display:flex;align-items:center;gap:20px;margin-top:24px}.donut{width:145px;height:145px;border-radius:50%;background:conic-gradient(var(--p) 0 58%,#72a5ff 58% 88%,#ffc55c 88%);position:relative}.donut:after{content:"";position:absolute;inset:29px;background:#fff;border-radius:50%}.legend{display:grid;gap:10px;font-size:13px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.tx{margin-top:13px}.txr{display:flex;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.txi{width:34px;height:34px;border-radius:10px;background:#fff0f6;color:var(--p);display:grid;place-items:center}.grow{flex:1}.txr b{font-size:13px}.txr small{display:block;color:var(--muted);margin-top:2px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:17px}.quick .panel{text-align:center;padding:20px}.qicon{font-size:27px}.quick b{display:block;margin-top:7px}.quick small{color:var(--muted)}.notice{margin-top:17px;padding:19px;display:flex;justify-content:space-between}
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,#ffd8e8,transparent 35%),linear-gradient(135deg,#f7f8fb,#fff)}.loginbox{width:min(420px,92vw);background:#fff;padding:34px;border-radius:25px;border:1px solid var(--line);box-shadow:0 25px 70px #18202f1f}.loginlogo{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,var(--p),#ff1264);color:#fff;display:grid;place-items:center;font-weight:900;font-size:23px;margin-bottom:17px}.login h1{margin:0}.login p{color:var(--muted);margin:7px 0 24px}.field{margin-bottom:13px}.field label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}.field input{width:100%;padding:13px;border:1px solid #dfe3ea;border-radius:12px;outline:0}.loginbtn{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--p),var(--p2));color:#fff;font-weight:800}.err{color:#e5484d;font-size:13px;min-height:18px;margin-top:10px}
+@media(max-width:1200px){.cards{grid-template-columns:repeat(3,1fr)}.row{grid-template-columns:1fr 1fr}.row .panel:first-child{grid-column:1/-1}}
+@media(max-width:800px){.side{transform:translateX(-100%);transition:.2s}.side.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu{display:block}.top{padding:0 14px}.search{display:none}.content{padding:16px}.cards{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.row .panel:first-child{grid-column:auto}.quick{grid-template-columns:repeat(2,1fr)}.profile div{display:none}}
+
+.salesView{display:none}.salesView.show{display:block}.salesHeader{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.backBtn,.saveSaleBtn{border:0;border-radius:12px;padding:11px 16px;font-weight:800}.backBtn{background:#fff;border:1px solid var(--line);color:#4d5667}.saveSaleBtn{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff}.saleGrid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}.salePanel{padding:20px}.saleFormGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.saleField{margin-bottom:12px}.saleField label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.saleField input,.saleField textarea,.saleField select{width:100%;padding:12px 13px;border:1px solid #dfe3ea;border-radius:12px;outline:0;background:#fff}.saleField textarea{min-height:90px;resize:vertical}.saleField input:focus,.saleField textarea:focus,.saleField select:focus{border-color:var(--p);box-shadow:0 0 0 3px #ff2f7d18}.saleSummary{display:grid;gap:10px}.sumRow{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}.sumRow strong{font-size:17px}.dueValue{color:var(--p);font-size:22px!important}.saleHelp{background:#fff7fa;border:1px solid #ffd7e6;border-radius:14px;padding:14px;color:#7a4058;font-size:13px;line-height:1.6}.saleMsg{min-height:20px;font-size:13px;margin:10px 0}.saleMsg.ok{color:var(--green)}.saleMsg.bad{color:#e5484d}.recentSales{margin-top:16px}.salesTable{width:100%;border-collapse:collapse;font-size:13px}.salesTable th,.salesTable td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}.salesTable th{color:#687286;font-size:12px}.emptySales{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){.saleGrid{grid-template-columns:1fr}.saleFormGrid{grid-template-columns:1fr}.salesHeader{align-items:flex-start;flex-direction:column}.salesHeader .backBtn{width:100%}}
+
+
+.saleActions{display:flex;gap:6px;white-space:nowrap}.editSaleBtn,.deleteSaleBtn{border:0;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer}.editSaleBtn{background:#eef4ff;color:#315fbb}.deleteSaleBtn{background:#fff0f1;color:#d83b46}
+.modalBack{position:fixed;inset:0;background:#10152288;display:none;place-items:center;z-index:100;padding:18px}.modalBack.show{display:grid}.saleModal{width:min(520px,96vw);background:#fff;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0003}.modalHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalClose{border:0;background:#f4f5f8;border-radius:10px;width:36px;height:36px;font-size:20px}.modalGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modalField{margin-bottom:12px}.modalField label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.modalField input,.modalField textarea{width:100%;padding:11px;border:1px solid #dfe3ea;border-radius:10px}.modalField textarea{min-height:70px;resize:vertical}.modalBtns{display:flex;gap:9px;margin-top:10px}.modalBtns button{flex:1;border:0;border-radius:11px;padding:12px;font-weight:800}.cancelModal{background:#f1f3f6}.saveEditBtn{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff}
+@media(max-width:600px){.modalGrid{grid-template-columns:1fr}}
+
+
+.purchaseView{display:none}.purchaseView.show{display:block}.purchaseHeader{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.purchaseGrid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}.purchasePanel{padding:20px}.purchaseFormGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.purchaseField{margin-bottom:12px}.purchaseField label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.purchaseField input,.purchaseField textarea{width:100%;padding:12px 13px;border:1px solid #dfe3ea;border-radius:12px;outline:0;background:#fff}.purchaseField textarea{min-height:85px;resize:vertical}.purchaseField input:focus,.purchaseField textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px #ff2f7d18}.purchaseSummary{display:grid;gap:10px}.purchaseTable{width:100%;border-collapse:collapse;font-size:13px}.purchaseTable th,.purchaseTable td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.purchaseTable th{color:#687286;font-size:12px}.purchaseActions{display:flex;gap:6px;white-space:nowrap}.editPurchaseBtn,.deletePurchaseBtn{border:0;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer}.editPurchaseBtn{background:#eef4ff;color:#315fbb}.deletePurchaseBtn{background:#fff0f1;color:#d83b46}.purchaseRecent{margin-top:18px}.purchaseEmpty{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){.purchaseGrid{grid-template-columns:1fr}.purchaseFormGrid{grid-template-columns:1fr}.purchaseHeader{align-items:flex-start;flex-direction:column}.purchaseHeader .backBtn{width:100%}}
+
+
+.expenseView{display:none}.expenseView.show{display:block}.expenseHeader{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.expenseGrid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}.expensePanel{padding:20px}.expenseFormGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.expenseField{margin-bottom:12px}.expenseField label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.expenseField input,.expenseField textarea{width:100%;padding:12px 13px;border:1px solid #dfe3ea;border-radius:12px;outline:0;background:#fff}.expenseField textarea{min-height:85px;resize:vertical}.expenseField input:focus,.expenseField textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px #ff2f7d18}.expenseTable{width:100%;border-collapse:collapse;font-size:13px}.expenseTable th,.expenseTable td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.expenseTable th{color:#687286;font-size:12px}.expenseActions{display:flex;gap:6px;white-space:nowrap}.editExpenseBtn,.deleteExpenseBtn{border:0;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer}.editExpenseBtn{background:#eef4ff;color:#315fbb}.deleteExpenseBtn{background:#fff0f1;color:#d83b46}.expenseRecent{margin-top:18px}.expenseEmpty{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){.expenseGrid{grid-template-columns:1fr}.expenseFormGrid{grid-template-columns:1fr}.expenseHeader{align-items:flex-start;flex-direction:column}.expenseHeader .backBtn{width:100%}}
+
+
+.cashView{display:none}.cashView.show{display:block}.cashHeader{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.cashGrid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}.cashPanel{padding:20px}.cashBalanceCard{padding:24px;text-align:center;background:linear-gradient(135deg,#fff,#fff7fa)}.cashBalance{font-size:34px;font-weight:900;color:var(--p);margin:8px 0}.cashMiniGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.cashMini{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.cashMini span{display:block;font-size:12px;color:var(--muted)}.cashMini strong{display:block;margin-top:5px;font-size:17px}.cashIn{color:#17864b}.cashOut{color:#d83b46}.cashTable{width:100%;border-collapse:collapse;font-size:13px}.cashTable th,.cashTable td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.cashTable th{font-size:12px;color:#687286}.cashEmpty{text-align:center;color:var(--muted);padding:25px}.cashAdjustForm{margin-top:18px}.cashAdjustGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cashField{margin-bottom:12px}.cashField label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.cashField input,.cashField select,.cashField textarea{width:100%;padding:11px 12px;border:1px solid #dfe3ea;border-radius:11px}.cashField textarea{min-height:65px;resize:vertical}
+@media(max-width:800px){.cashGrid{grid-template-columns:1fr}.cashHeader{align-items:flex-start;flex-direction:column}.cashHeader .backBtn{width:100%}.cashAdjustGrid{grid-template-columns:1fr}}
+
+
+.dueView{display:none}.dueView.show{display:block}.dueHeader{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.dueGrid{display:grid;grid-template-columns:1.05fr 1.4fr;gap:16px}.duePanel{padding:20px}.dueStat{padding:22px;text-align:center;background:linear-gradient(135deg,#fff,#fff7fa)}.dueBig{font-size:34px;font-weight:900;color:var(--p);margin:7px 0}.dueCustomerTable,.dueTxnTable{width:100%;border-collapse:collapse;font-size:13px}.dueCustomerTable th,.dueCustomerTable td,.dueTxnTable th,.dueTxnTable td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.dueCustomerTable th,.dueTxnTable th{font-size:12px;color:#687286}.dueCustomerTable tr{cursor:pointer}.dueCustomerTable tr:hover{background:#fff7fa}.dueAmt{color:#d83b46;font-weight:900}.collectBtn,.editDueBtn,.deleteDueBtn{border:0;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer}.collectBtn{background:#e9fff3;color:#16804a}.editDueBtn{background:#eef4ff;color:#315fbb}.deleteDueBtn{background:#fff0f1;color:#d83b46}.dueActions{display:flex;gap:6px;white-space:nowrap}.dueEmpty{text-align:center;color:var(--muted);padding:25px}.dueSearch{width:100%;padding:12px;border:1px solid #dfe3ea;border-radius:11px;margin-bottom:12px;outline:0}.dueSearch:focus{border-color:var(--p);box-shadow:0 0 0 3px #ff2f7d18}.collectGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.collectField{margin-bottom:12px}.collectField label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.collectField input,.collectField textarea{width:100%;padding:11px 12px;border:1px solid #dfe3ea;border-radius:11px}.collectField textarea{min-height:65px;resize:vertical}.dueHistory{margin-top:18px}
+@media(max-width:800px){.dueGrid{grid-template-columns:1fr}.dueHeader{align-items:flex-start;flex-direction:column}.dueHeader .backBtn{width:100%}.collectGrid{grid-template-columns:1fr}}
+
+
+.dueLedgerWrap{margin-top:16px}.dueLedgerHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.dueLedgerName{font-size:24px;font-weight:900}.dueLedgerPhone{color:var(--muted);margin-top:3px}.dueLedgerStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.dueLedgerStat{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}.dueLedgerStat span{display:block;font-size:12px;color:var(--muted)}.dueLedgerStat strong{display:block;margin-top:5px;font-size:18px}.ledgerBack{border:0;background:#f4f5f8;padding:8px 12px;border-radius:9px;cursor:pointer;font-weight:700}.ledgerTable{width:100%;border-collapse:collapse;font-size:13px}.ledgerTable th,.ledgerTable td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.ledgerTable th{font-size:12px;color:#687286}.ledgerDue{color:#d83b46;font-weight:800}.ledgerPaid{color:#17864b;font-weight:800}.customerPhoneCell{font-size:12px;color:var(--muted);display:block;margin-top:3px}.phoneError{color:#d83b46;font-size:12px;margin-top:4px;display:none}.phoneError.show{display:block}
+@media(max-width:800px){.dueLedgerStats{grid-template-columns:1fr}.dueLedgerHead{flex-direction:column}}
+
+
+.supplierDueView{display:none}.supplierDueView.show{display:block}
+.supplierDueHeader{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.supplierDueGrid{display:grid;grid-template-columns:1.05fr 1.4fr;gap:16px}
+.supplierDuePanel{padding:20px}
+.supplierDueStat{padding:22px;text-align:center;background:linear-gradient(135deg,#fff,#fff7fa)}
+.supplierDueBig{font-size:34px;font-weight:900;color:var(--p);margin:7px 0}
+.supplierSearch{width:100%;padding:12px;border:1px solid #dfe3ea;border-radius:11px;margin-bottom:12px;outline:0}
+.supplierSearch:focus{border-color:var(--p);box-shadow:0 0 0 3px #ff2f7d18}
+.supplierDueTable,.supplierTxnTable{width:100%;border-collapse:collapse;font-size:13px}
+.supplierDueTable th,.supplierDueTable td,.supplierTxnTable th,.supplierTxnTable td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.supplierDueTable th,.supplierTxnTable th{font-size:12px;color:#687286}
+.supplierDueAmt{color:#d83b46;font-weight:900}
+.supplierDueActions{display:flex;gap:6px;white-space:nowrap}
+.supplierPayBtn,.editSupplierPayBtn,.deleteSupplierPayBtn{border:0;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:800;cursor:pointer}
+.supplierPayBtn{background:#fff0f1;color:#d83b46}
+.editSupplierPayBtn{background:#eef4ff;color:#315fbb}
+.deleteSupplierPayBtn{background:#fff0f1;color:#d83b46}
+.supplierDueEmpty{text-align:center;color:var(--muted);padding:25px}
+.supplierPayGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.supplierPayField{margin-bottom:12px}
+.supplierPayField label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.supplierPayField input,.supplierPayField textarea{width:100%;padding:11px 12px;border:1px solid #dfe3ea;border-radius:11px}
+.supplierPayField textarea{min-height:65px;resize:vertical}
+.supplierHistory{margin-top:18px}
+@media(max-width:800px){
+  .supplierDueGrid{grid-template-columns:1fr}
+  .supplierDueHeader{align-items:flex-start;flex-direction:column}
+  .supplierDueHeader .backBtn{width:100%}
+  .supplierPayGrid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div id="login" class="login"><form id="form" class="loginbox"><div class="loginlogo">LF</div><h1>Lollypop Fashion</h1><p>আপনার অ্যাকাউন্টে লগইন করুন</p><div class="field"><label>Email</label><input id="email" type="email" required></div><div class="field"><label>Password</label><input id="pass" type="password" required></div><button class="loginbtn">Login</button><div id="err" class="err"></div></form></div>
+
+<div id="app" class="app hidden">
+<aside id="side" class="side"><div class="brand"><div class="logo">LF</div><div><b>Lollypop Fashion</b><small>Admin Panel</small></div></div>
+<nav class="nav">
+<button id="navDashboard" class="active">⌂ &nbsp; ড্যাশবোর্ড</button><button id="navSales">🛒 &nbsp; বিক্রয়</button><button id="navPurchase">🧾 &nbsp; ক্রয়</button><button id="navExpense">৳ &nbsp; খরচ</button><button id="navCash">▣ &nbsp; ক্যাশ হিসাব</button><button id="navDue">📒 &nbsp; বাকির খাতা</button><button id="navSupplierDue">🏪 &nbsp; ক্রয় বাকী</button><button>📋 &nbsp; ক্রয় বাকি</button><button>💼 &nbsp; ধার / জমা</button>
+</nav><div class="user"><div class="userline"><div class="avatar">A</div><div><b id="sideName">Admin</b><small id="role">ADMIN</small></div></div></div></aside>
+<main class="main"><header class="top"><button id="menu" class="menu">☰</button><input class="search" placeholder="খুঁজুন — কাস্টমার, ইনভয়েস, হিসাব..."><div class="right"><button class="round">🔔</button><button class="round">☾</button><div class="profile"><div class="avatar">A</div><div><b id="name">Admin</b><small id="emailTop"></small></div></div><button id="logout" class="round">↪</button></div></header>
+<section class="content"><div class="heading"><div><h1>ড্যাশবোর্ড 👋</h1><p>আজকের ব্যবসার গুরুত্বপূর্ণ হিসাব এক নজরে</p></div><button class="date">আজ · ২৪ আগস্ট ২০২৬</button></div>
+<div class="cards">
+<div class="card kpi"><div class="kpihead">মোট বিক্রয় <span class="ki">🛒</span></div><strong>৳ 0</strong><small>আজকের বিক্রয়</small></div>
+<div class="card kpi"><div class="kpihead">মোট ক্রয় <span class="ki">🧺</span></div><strong>৳ 0</strong><small>আজকের ক্রয়</small></div>
+<div class="card kpi"><div class="kpihead">মোট খরচ <span class="ki">💳</span></div><strong>৳ 0</strong><small>আজকের খরচ</small></div>
+<div class="card kpi"><div class="kpihead">ক্যাশ ব্যালেন্স <span class="ki">💵</span></div><strong>৳ 0</strong><small>বর্তমান ক্যাশ</small></div>
+<div class="card kpi"><div class="kpihead">কাস্টমার বাকি <span class="ki">👥</span></div><strong>৳ 0</strong><small>মোট বাকি</small></div>
+<div class="card kpi"><div class="kpihead">ক্রয় বাকি <span class="ki">📋</span></div><strong>৳ 0</strong><small>সাপ্লায়ার বাকি</small></div>
+</div>
+<div class="row"><div class="card panel"><h3>বিক্রয়ের সারাংশ</h3><div class="sub">গত ৭ দিনের overview</div><div id="bars" class="chart"></div></div>
+<div class="card panel"><h3>বিক্রয়ের মাধ্যম</h3><div class="sub">নগদ ও বাকি</div><div class="donutbox"><div class="donut"></div><div class="legend"><span><i style="background:#ff2f7d"></i>নগদ</span><span><i style="background:#72a5ff"></i>বাকি</span><span><i style="background:#ffc55c"></i>অন্যান্য</span></div></div></div>
+<div class="card panel"><h3>সাম্প্রতিক লেনদেন</h3><div class="tx"><div class="txr"><div class="txi">🛒</div><div class="grow"><b>বিক্রয়</b><small>ডাটা যুক্ত হলে এখানে দেখাবে</small></div>—</div><div class="txr"><div class="txi">🧾</div><div class="grow"><b>ক্রয়</b><small>ডাটা যুক্ত হলে এখানে দেখাবে</small></div>—</div><div class="txr"><div class="txi">💳</div><div class="grow"><b>খরচ</b><small>ডাটা যুক্ত হলে এখানে দেখাবে</small></div>—</div></div></div></div>
+<div class="quick"><div class="card panel"><div class="qicon">🛒</div><b>নতুন বিক্রয়</b><small>দ্রুত বিক্রয় এন্ট্রি</small></div><div class="card panel"><div class="qicon">🧾</div><b>নতুন ক্রয়</b><small>ক্রয় হিসাব যোগ করুন</small></div><div class="card panel"><div class="qicon">💳</div><b>নতুন খরচ</b><small>খরচের হিসাব যোগ করুন</small></div><div class="card panel"><div class="qicon">📒</div><b>বাকি জমা</b><small>কাস্টমারের খাতা ও জমা</small></div></div>
+<div class="card notice"><div><b>💡 হিসাব পরিষ্কার রাখুন</b><div style="color:var(--muted);margin-top:5px">বিক্রয়, ক্রয়, খরচ এবং বাকি আলাদা হিসাব রাখা হবে।</div></div><b style="color:var(--p)">Lollypop Fashion</b></div>
+
+</section>
+
+<section id="salesView" class="content salesView">
+  <div class="salesHeader">
+    <div><h1 style="margin:0;font-size:28px">🛒 নতুন বিক্রয়</h1><p style="margin:5px 0;color:var(--muted)">সহজে বিক্রয়ের হিসাব সংরক্ষণ করুন</p></div>
+    <button id="backDashboard" class="backBtn">← Dashboard</button>
+  </div>
+
+  <div class="saleGrid">
+    <div class="card salePanel">
+      <form id="saleForm">
+        <div class="saleFormGrid">
+          <div class="saleField"><label>তারিখ</label><input id="saleDate" type="date" required></div>
+          <div class="saleField"><label>Customer Name <span style="color:var(--muted)">(বাকি হলে প্রয়োজন)</span></label><input id="customerName" type="text" placeholder="কাস্টমারের নাম"></div>
+        </div>
+        <div class="saleField">
+          <label>Customer Mobile <span id="customerPhoneRequired" style="color:var(--p)">(বাকি হলে বাধ্যতামূলক)</span></label>
+          <input id="customerPhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX">
+          <small style="color:var(--muted)">নগদ বিক্রয়ে মোবাইল নম্বর optional</small>
+        </div>
+        <div class="saleFormGrid">
+          <div class="saleField"><label>মোট বিক্রয়</label><input id="saleTotal" type="number" min="0.01" step="0.01" placeholder="৳ 0.00" required></div>
+          <div class="saleField"><label>Paid</label><input id="salePaid" type="number" min="0" step="0.01" placeholder="৳ 0.00" required></div>
+        </div>
+        <div class="saleField"><label>Note</label><textarea id="saleNote" placeholder="প্রয়োজন হলে নোট লিখুন"></textarea></div>
+        <div id="saleMessage" class="saleMsg"></div>
+        <button class="saveSaleBtn" type="submit" style="width:100%">✓ বিক্রয় সংরক্ষণ করুন</button>
+      </form>
+    </div>
+
+    <div class="card salePanel">
+      <h3 style="margin:0">আজকের হিসাব</h3>
+      <div class="saleSummary">
+        <div class="sumRow"><span>মোট বিক্রয়</span><strong id="sumTotal">৳ 0</strong></div>
+        <div class="sumRow"><span>Paid / Cash</span><strong id="sumPaid">৳ 0</strong></div>
+        <div class="sumRow"><span>Customer Due</span><strong id="sumDue" class="dueValue">৳ 0</strong></div>
+        <div class="sumRow"><span>Payment Type</span><strong id="sumType">CASH</strong></div>
+      </div>
+      <div class="saleHelp">💡 Paid কম হলে বাকি অটোমেটিক হিসাব হবে। Due থাকলে Customer Name ও Mobile Number বাধ্যতামূলক। নগদ বিক্রয়ে Mobile optional।</div>
+      <div class="recentSales"><h3 style="margin:0 0 7px">সাম্প্রতিক বিক্রয়</h3><div id="recentSalesBox" class="emptySales">কোনো বিক্রয় এখনো নেই।</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="purchaseView" class="content purchaseView">
+  <div class="purchaseHeader">
+    <div>
+      <h1 style="margin:0;font-size:28px">🧾 নতুন ক্রয়</h1>
+      <p style="margin:5px 0;color:var(--muted)">সহজে ক্রয়ের হিসাব সংরক্ষণ করুন</p>
+    </div>
+    <button id="backPurchaseDashboard" class="backBtn">← Dashboard</button>
+  </div>
+
+  <div class="purchaseGrid">
+    <div class="card purchasePanel">
+      <form id="purchaseForm">
+        <div class="purchaseFormGrid">
+          <div class="purchaseField">
+            <label>তারিখ</label>
+            <input id="purchaseDate" type="date" required>
+          </div>
+          <div class="purchaseField">
+            <label>Supplier Name</label>
+            <input id="supplierName" type="text" placeholder="সাপ্লায়ারের নাম">
+          </div>
+        </div>
+
+        <div class="purchaseFormGrid">
+          <div class="purchaseField">
+            <label>মোট ক্রয়</label>
+            <input id="purchaseTotal" type="number" min="0.01" step="0.01" placeholder="৳ 0.00" required>
+          </div>
+          <div class="purchaseField">
+            <label>Paid</label>
+            <input id="purchasePaid" type="number" min="0" step="0.01" placeholder="৳ 0.00" required>
+          </div>
+        </div>
+
+        <div class="purchaseField">
+          <label>Note</label>
+          <textarea id="purchaseNote" placeholder="প্রয়োজন হলে নোট লিখুন"></textarea>
+        </div>
+
+        <div id="purchaseMessage" class="saleMsg"></div>
+
+        <button id="savePurchaseBtn" class="saveSaleBtn" type="submit" style="width:100%">
+          ✓ ক্রয় সংরক্ষণ করুন
+        </button>
+      </form>
+    </div>
+
+    <div class="card purchasePanel">
+      <h3 style="margin:0">আজকের হিসাব</h3>
+
+      <div class="purchaseSummary">
+        <div class="sumRow">
+          <span>মোট ক্রয়</span>
+          <strong id="purchaseSumTotal">৳ 0</strong>
+        </div>
+
+        <div class="sumRow">
+          <span>Paid / Cash</span>
+          <strong id="purchaseSumPaid">৳ 0</strong>
+        </div>
+
+        <div class="sumRow">
+          <span>Purchase Due</span>
+          <strong id="purchaseSumDue" class="dueValue">৳ 0</strong>
+        </div>
+
+        <div class="sumRow">
+          <span>Payment Type</span>
+          <strong id="purchaseSumType">CASH</strong>
+        </div>
+      </div>
+
+      <div class="saleHelp">
+        💡 Paid কম হলে Purchase Due অটোমেটিক হবে।
+        Supplier Name দেওয়া ভালো, বিশেষ করে বাকি থাকলে।
+      </div>
+
+      <div class="purchaseRecent">
+        <h3 style="margin:0 0 7px">সাম্প্রতিক ক্রয়</h3>
+        <div id="recentPurchasesBox" class="purchaseEmpty">
+          কোনো ক্রয় এখনো নেই।
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="expenseView" class="content expenseView">
+  <div class="expenseHeader">
+    <div>
+      <h1 style="margin:0;font-size:28px">💳 নতুন খরচ</h1>
+      <p style="margin:5px 0;color:var(--muted)">দোকানের খরচ সহজে সংরক্ষণ করুন</p>
+    </div>
+    <button id="backExpenseDashboard" class="backBtn">← Dashboard</button>
+  </div>
+
+  <div class="expenseGrid">
+
+    <div class="card expensePanel">
+
+      <form id="expenseForm">
+
+        <div class="expenseFormGrid">
+
+          <div class="expenseField">
+            <label>তারিখ</label>
+            <input id="expenseDate" type="date" required>
+          </div>
+
+          <div class="expenseField">
+            <label>খরচের নাম</label>
+            <input
+              id="expenseName"
+              type="text"
+              placeholder="যেমন: বিদ্যুৎ বিল"
+              required>
+          </div>
+
+        </div>
+
+        <div class="expenseField">
+          <label>Amount</label>
+          <input
+            id="expenseAmount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            placeholder="৳ 0.00"
+            required>
+        </div>
+
+        <div class="expenseField">
+          <label>Note</label>
+          <textarea
+            id="expenseNote"
+            placeholder="প্রয়োজন হলে নোট লিখুন"></textarea>
+        </div>
+
+        <div id="expenseMessage" class="saleMsg"></div>
+
+        <button
+          id="saveExpenseBtn"
+          class="saveSaleBtn"
+          type="submit"
+          style="width:100%">
+          ✓ খরচ সংরক্ষণ করুন
+        </button>
+
+      </form>
+
+    </div>
+
+    <div class="card expensePanel">
+
+      <h3 style="margin:0">
+        খরচের হিসাব
+      </h3>
+
+      <div class="purchaseSummary">
+
+        <div class="sumRow">
+          <span>বর্তমান খরচ</span>
+          <strong id="expenseSumAmount">
+            ৳ 0
+          </strong>
+        </div>
+
+      </div>
+
+      <div class="saleHelp">
+        💡 Expense save হলে একই Amount-এর একটি
+        Cash transaction তৈরি হবে এবং Cash হিসাব থেকে
+        এই টাকা বাদ যাবে।
+      </div>
+
+      <div class="expenseRecent">
+
+        <h3 style="margin:0 0 7px">
+          সাম্প্রতিক খরচ
+        </h3>
+
+        <div
+          id="recentExpensesBox"
+          class="expenseEmpty">
+          কোনো খরচ এখনো নেই।
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<section id="cashView" class="content cashView">
+  <div class="cashHeader">
+    <div>
+      <h1 style="margin:0;font-size:28px">▣ ক্যাশ হিসাব</h1>
+      <p style="margin:5px 0;color:var(--muted)">সব Cash In / Cash Out এক জায়গায়</p>
+    </div>
+    <button id="backCashDashboard" class="backBtn">← Dashboard</button>
+  </div>
+
+  <div class="cashGrid">
+    <div>
+      <div class="card cashBalanceCard">
+        <div style="font-size:13px;color:var(--muted)">বর্তমান Cash Balance</div>
+        <div id="cashBalance" class="cashBalance">৳ 0.00</div>
+
+        <div class="cashMiniGrid">
+          <div class="cashMini">
+            <span>মোট Cash In</span>
+            <strong id="cashInTotal" class="cashIn">৳ 0.00</strong>
+          </div>
+          <div class="cashMini">
+            <span>মোট Cash Out</span>
+            <strong id="cashOutTotal" class="cashOut">৳ 0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="cashMessage" class="saleMsg" style="margin-top:12px"></div>
+
+      <div id="cashAdjustCard" class="card cashPanel cashAdjustForm">
+        <h3 style="margin:0 0 12px">Manual Cash Adjustment</h3>
+
+        <form id="cashAdjustForm">
+          <div class="cashAdjustGrid">
+            <div class="cashField">
+              <label>Type</label>
+              <select id="cashAdjustType">
+                <option value="CASH_IN">Cash In</option>
+                <option value="CASH_OUT">Cash Out</option>
+              </select>
+            </div>
+
+            <div class="cashField">
+              <label>Amount</label>
+              <input id="cashAdjustAmount" type="number" min="0.01" step="0.01" required>
+            </div>
+          </div>
+
+          <div class="cashField">
+            <label>Note</label>
+            <textarea id="cashAdjustNote" placeholder="কারণ লিখুন"></textarea>
+          </div>
+
+          <button class="saveSaleBtn" type="submit" style="width:100%">
+            ✓ Cash Adjustment Save
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card cashPanel">
+      <h3 style="margin:0 0 7px">Cash Transactions</h3>
+      <div id="cashTransactionsBox" class="cashEmpty">লোড হচ্ছে...</div>
+    </div>
+  </div>
+</section>
+
+
+<section id="dueView" class="content dueView">
+  <div class="dueHeader">
+    <div>
+      <h1 style="margin:0;font-size:28px">📒 বাকির খাতা</h1>
+      <p style="margin:5px 0;color:var(--muted)">Customer-wise বাকি ও জমার হিসাব</p>
+    </div>
+    <button id="backDueDashboard" class="backBtn">← Dashboard</button>
+  </div>
+
+  <div class="dueGrid">
+    <div>
+      <div class="card dueStat">
+        <div style="font-size:13px;color:var(--muted)">মোট Customer Due</div>
+        <div id="totalCustomerDue" class="dueBig">৳ 0.00</div>
+        <div style="font-size:12px;color:var(--muted)">Sale Due − Due Collection</div>
+      </div>
+
+      <div class="card duePanel" style="margin-top:16px">
+        <h3 style="margin:0 0 12px">Customer List</h3>
+        <input id="dueCustomerSearch" class="dueSearch" placeholder="Customer name দিয়ে খুঁজুন...">
+        <div id="dueCustomerBox" class="dueEmpty">লোড হচ্ছে...</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card duePanel">
+        <h3 style="margin:0 0 12px">💰 Due Collection</h3>
+
+        <form id="dueCollectionForm">
+          <div class="collectGrid">
+            <div class="collectField">
+              <label>Customer Name</label>
+              <input id="collectionCustomer" required>
+            </div>
+            <div class="collectField">
+              <label>Customer Mobile</label>
+              <input id="collectionPhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" required>
+            </div>
+            <div class="collectField">
+              <label>Amount</label>
+              <input id="collectionAmount" type="number" min="0.01" step="0.01" required>
+            </div>
+          </div>
+
+          <div class="collectField">
+            <label>Note</label>
+            <textarea id="collectionNote" placeholder="যেমন: বাকি টাকা জমা"></textarea>
+          </div>
+
+          <div id="dueMessage" class="saleMsg"></div>
+
+          <button id="saveDueCollectionBtn" class="saveSaleBtn" type="submit" style="width:100%">
+            ✓ বাকি জমা সংরক্ষণ করুন
+          </button>
+        </form>
+      </div>
+
+      <div class="card duePanel dueHistory">
+        <h3 style="margin:0 0 12px">সাম্প্রতিক Due Transactions</h3>
+        <div id="dueTransactionsBox" class="dueEmpty">লোড হচ্ছে...</div>
+      </div>
+      <div id="customerLedgerWrap" class="card duePanel dueLedgerWrap" style="display:none">
+        <div class="dueLedgerHead">
+          <div>
+            <div id="ledgerCustomerName" class="dueLedgerName">Customer</div>
+            <div id="ledgerCustomerPhone" class="dueLedgerPhone">Mobile: —</div>
+          </div>
+          <button id="closeCustomerLedger" class="ledgerBack">← সব Customer</button>
+        </div>
+
+        <div class="dueLedgerStats">
+          <div class="dueLedgerStat">
+            <span>মোট বাকি নেওয়া</span>
+            <strong id="ledgerTotalDue" class="ledgerDue">৳ 0.00</strong>
+          </div>
+          <div class="dueLedgerStat">
+            <span>মোট জমা</span>
+            <strong id="ledgerTotalPaid" class="ledgerPaid">৳ 0.00</strong>
+          </div>
+          <div class="dueLedgerStat">
+            <span>বর্তমান বাকি</span>
+            <strong id="ledgerBalance" class="dueAmt">৳ 0.00</strong>
+          </div>
+        </div>
+
+        <div style="overflow:auto">
+          <table class="ledgerTable">
+            <thead>
+              <tr>
+                <th>তারিখ</th>
+                <th>সময়</th>
+                <th>বিবরণ</th>
+                <th>বাকি</th>
+                <th>জমা</th>
+                <th>নোট</th>
+              </tr>
+            </thead>
+            <tbody id="customerLedgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="supplierDueView" class="content supplierDueView">
+  <div class="supplierDueHeader">
+    <div>
+      <h1 style="margin:0;font-size:28px">🏪 ক্রয় বাকী</h1>
+      <p style="margin:5px 0;color:var(--muted)">Supplier-wise বাকি ও পরিশোধের হিসাব</p>
+    </div>
+    <button id="backSupplierDueDashboard" class="backBtn">← Dashboard</button>
+  </div>
+
+  <div class="supplierDueGrid">
+    <div>
+      <div class="card supplierDueStat">
+        <div style="font-size:13px;color:var(--muted)">মোট Purchase Due</div>
+        <div id="totalSupplierDue" class="supplierDueBig">৳ 0.00</div>
+        <div style="font-size:12px;color:var(--muted)">Purchase Due − Supplier Payment</div>
+      </div>
+
+      <div class="card supplierDuePanel" style="margin-top:16px">
+        <h3 style="margin:0 0 12px">Supplier List</h3>
+        <input id="supplierDueSearch" class="supplierSearch" placeholder="Supplier name দিয়ে খুঁজুন...">
+        <div id="supplierDueCustomerBox" class="supplierDueEmpty">লোড হচ্ছে...</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card supplierDuePanel">
+        <h3 style="margin:0 0 12px">💵 Supplier Payment</h3>
+
+        <form id="supplierPaymentForm">
+          <div class="supplierPayGrid">
+            <div class="supplierPayField">
+              <label>Supplier Name</label>
+              <input id="supplierPaymentName" required>
+            </div>
+
+            <div class="supplierPayField">
+              <label>Payment Amount</label>
+              <input id="supplierPaymentAmount" type="number" min="0.01" step="0.01" required>
+            </div>
+          </div>
+
+          <div class="supplierPayField">
+            <label>Note</label>
+            <textarea id="supplierPaymentNote" placeholder="যেমন: Supplier-কে বাকি টাকা পরিশোধ"></textarea>
+          </div>
+
+          <div id="supplierDueMessage" class="saleMsg"></div>
+
+          <button id="saveSupplierPaymentBtn" class="saveSaleBtn" type="submit" style="width:100%">
+            ✓ Supplier Payment সংরক্ষণ করুন
+          </button>
+        </form>
+      </div>
+
+      <div class="card supplierDuePanel supplierHistory">
+        <h3 style="margin:0 0 12px">সাম্প্রতিক Purchase Due Transactions</h3>
+        <div id="supplierDueTransactionsBox" class="supplierDueEmpty">লোড হচ্ছে...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main></div>
+
+
+<div id="saleEditModal" class="modalBack">
+  <div class="saleModal">
+    <div class="modalHead">
+      <div><h3 style="margin:0">✏️ বিক্রয় Edit</h3><small style="color:var(--muted)">Admin only</small></div>
+      <button id="closeSaleModal" class="modalClose">×</button>
+    </div>
+    <form id="saleEditForm">
+      <input id="editSaleId" type="hidden">
+      <div class="modalGrid">
+        <div class="modalField"><label>তারিখ</label><input id="editSaleDate" type="date" required></div>
+        <div class="modalField"><label>Customer Name</label><input id="editCustomerName"></div>
+        <div class="modalField"><label>Customer Mobile</label><input id="editCustomerPhone" type="tel" inputmode="numeric"></div>
+        <div class="modalField"><label>মোট বিক্রয়</label><input id="editSaleTotal" type="number" min="0.01" step="0.01" required></div>
+        <div class="modalField"><label>Paid</label><input id="editSalePaid" type="number" min="0" step="0.01" required></div>
+      </div>
+      <div class="modalField"><label>Note</label><textarea id="editSaleNote"></textarea></div>
+      <div id="editSaleMsg" class="saleMsg"></div>
+      <div class="modalBtns"><button type="button" id="cancelSaleEdit" class="cancelModal">Cancel</button><button type="submit" class="saveEditBtn">Save Changes</button></div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+import{
+  getFirestore,
+  doc,
+  getDoc,
+  deleteDoc,
+  collection,
+  serverTimestamp,
+  writeBatch,
+  setDoc,
+  query,
+  orderBy,
+  limit,
+  getDocs
+}from"https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+/* KEEP YOUR CURRENT WORKING FIREBASE CONFIG EXACTLY HERE */
+const firebaseConfig={
+apiKey: "AIzaSyC515JsyT7D8JAUAx1jSWNbfE5IYk-oOPc",
+authDomain:"lollypop-v2-fafe4.firebaseapp.com",
+projectId:"lollypop-v2-fafe4",
+storageBucket:"lollypop-v2-fafe4.firebasestorage.app",
+messagingSenderId:"605442667526",
+appId:"1:605442667526:web:0fe9a1c8c3a9df073fff87"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const login=document.getElementById("login"),view=document.getElementById("app"),err=document.getElementById("err");
+const emailInput=document.getElementById("email");
+const passInput=document.getElementById("pass");
+
+document.getElementById("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  err.textContent="লগইন হচ্ছে...";
+  try{
+    await signInWithEmailAndPassword(
+      auth,
+      emailInput.value.trim(),
+      passInput.value
+    );
+    err.textContent="";
+  }catch(x){
+    console.error("LOGIN ERROR:",x);
+    if(x.code==="auth/invalid-credential"){
+      err.textContent="Email অথবা Password সঠিক নয়।";
+    }else if(x.code==="auth/too-many-requests"){
+      err.textContent="অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
+    }else{
+      err.textContent="Login করা যায়নি: "+(x.code||"Unknown error");
+    }
+  }
+});
+document.getElementById("logout").onclick=()=>signOut(auth);
+document.getElementById("menu").onclick=()=>document.getElementById("side").classList.toggle("open");
+const bars=document.getElementById("bars");[28,42,35,60,48,72,56].forEach(v=>{let b=document.createElement("div");b.className="bar";b.style.height=v+"%";bars.appendChild(b)});
+
+const dashboardContent=document.querySelector(".content");
+const salesView=document.getElementById("salesView");
+const navSales=document.getElementById("navSales");
+const navDashboard=document.getElementById("navDashboard");
+const backDashboard=document.getElementById("backDashboard");
+const saleForm=document.getElementById("saleForm");
+const saleTotal=document.getElementById("saleTotal");
+const salePaid=document.getElementById("salePaid");
+const saleMessage=document.getElementById("saleMessage");
+
+const todayISO=new Date().toISOString().slice(0,10);
+document.getElementById("saleDate").value=todayISO;
+
+function money(n){return "৳ "+Number(n||0).toLocaleString("en-BD",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function updateSalePreview(){
+  const total=Number(saleTotal.value)||0;
+  const paid=Number(salePaid.value)||0;
+  const due=Math.max(0,total-paid);
+  document.getElementById("sumTotal").textContent=money(total);
+  document.getElementById("sumPaid").textContent=money(paid);
+  document.getElementById("sumDue").textContent=money(due);
+  document.getElementById("sumType").textContent=paid===0?"DUE":due>0?"PARTIAL":"CASH";
+}
+saleTotal.addEventListener("input",updateSalePreview);
+salePaid.addEventListener("input",updateSalePreview);
+
+async function loadRecentSales(){
+  const box = document.getElementById("recentSalesBox");
+
+  if (!box) return;
+
+  box.className = "emptySales";
+  box.textContent = "লোড হচ্ছে...";
+
+  try {
+    const q = query(
+      collection(db, "sales"),
+      orderBy("createdAt", "desc"),
+      limit(10)
+    );
+
+    const snap = await getDocs(q);
+
+    if (snap.empty) {
+      box.className = "emptySales";
+      box.textContent = "কোনো বিক্রয় এখনো নেই।";
+      return;
+    }
+
+    const rows = snap.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    }));
+
+    box.className = "";
+
+    const isAdmin =
+      (document.getElementById("role").textContent || "").toUpperCase() === "ADMIN";
+
+    box.innerHTML =
+      '<div style="overflow:auto">' +
+      '<table class="salesTable">' +
+      '<thead>' +
+      '<tr>' +
+      '<th>Customer</th>' +
+      '<th>Total</th>' +
+      '<th>Paid</th>' +
+      '<th>Due</th>' +
+      (isAdmin ? '<th>Action</th>' : '') +
+      '</tr>' +
+      '</thead>' +
+      '<tbody>' +
+      rows.map(x => `
+        <tr>
+          <td>${escapeHtml(x.customerName || "Walk-in")}</td>
+          <td>${money(x.total)}</td>
+          <td>${money(x.paid)}</td>
+          <td style="color:var(--p)">${money(x.due)}</td>
+          ${isAdmin ? `<td><div class="saleActions">
+            <button class="editSaleBtn" data-sale-id="${escapeHtml(x.id)}">✏️ Edit</button>
+            <button class="deleteSaleBtn" data-sale-id="${escapeHtml(x.id)}">🗑️ Delete</button>
+          </div></td>` : ''}
+        </tr>
+      `).join("") +
+      '</tbody>' +
+      '</table>' +
+      '</div>';
+
+    if (isAdmin) {
+      box.querySelectorAll(".editSaleBtn").forEach(btn => {
+        btn.addEventListener("click", () => openSaleEdit(btn.dataset.saleId, rows));
+      });
+
+      box.querySelectorAll(".deleteSaleBtn").forEach(btn => {
+        btn.addEventListener("click", () => deleteSale(btn.dataset.saleId));
+      });
+    }
+
+  } catch (error) {
+    console.error("LOAD SALES ERROR:", error);
+
+    box.className = "emptySales";
+    box.textContent =
+      "সাম্প্রতিক বিক্রয় লোড করা যায়নি।";
+
+    // Save সফল হলে এই read error-এর কারণে
+    // পুরো Sale-কে failed দেখাব না।
+  }
+}
+
+
+const saleEditModal = document.getElementById("saleEditModal");
+const saleEditForm = document.getElementById("saleEditForm");
+const editSaleMsg = document.getElementById("editSaleMsg");
+
+function openSaleEdit(id, rows){
+  if ((document.getElementById("role").textContent || "").toUpperCase() !== "ADMIN") {
+    return;
+  }
+
+  const sale = rows.find(x => x.id === id);
+  if (!sale) return;
+
+  document.getElementById("editSaleId").value = id;
+  document.getElementById("editSaleDate").value = sale.date || "";
+  document.getElementById("editCustomerName").value = sale.customerName || "";
+  document.getElementById("editCustomerPhone").value = sale.customerPhone || "";
+  document.getElementById("editSaleTotal").value = sale.total ?? 0;
+  document.getElementById("editSalePaid").value = sale.paid ?? 0;
+  document.getElementById("editSaleNote").value = sale.note || "";
+  editSaleMsg.textContent = "";
+  saleEditModal.classList.add("show");
+}
+
+function closeSaleEdit(){
+  saleEditModal.classList.remove("show");
+}
+
+document.getElementById("closeSaleModal").addEventListener("click", closeSaleEdit);
+document.getElementById("cancelSaleEdit").addEventListener("click", closeSaleEdit);
+
+saleEditForm.addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if ((document.getElementById("role").textContent || "").toUpperCase() !== "ADMIN") {
+    editSaleMsg.className = "saleMsg bad";
+    editSaleMsg.textContent = "শুধু Admin Edit করতে পারবেন।";
+    return;
+  }
+
+  const id = document.getElementById("editSaleId").value;
+  const total = Number(document.getElementById("editSaleTotal").value) || 0;
+  const paid = Number(document.getElementById("editSalePaid").value) || 0;
+  const customer = document.getElementById("editCustomerName").value.trim();
+  const customerPhone = normalizeBdPhone(
+    document.getElementById("editCustomerPhone").value
+  );
+  const date = document.getElementById("editSaleDate").value;
+  const note = document.getElementById("editSaleNote").value.trim();
+
+  if (total <= 0 || paid < 0 || paid > total) {
+    editSaleMsg.className = "saleMsg bad";
+    editSaleMsg.textContent = "Total/Paid সঠিকভাবে দিন।";
+    return;
+  }
+
+  const due = Number((total - paid).toFixed(2));
+
+  if (due > 0 && !customer) {
+    editSaleMsg.className = "saleMsg bad";
+    editSaleMsg.textContent = "বাকি থাকলে Customer Name দিতে হবে।";
+    return;
+  }
+
+  if (due > 0 && !customerPhone) {
+    editSaleMsg.className = "saleMsg bad";
+    editSaleMsg.textContent = "বাকি থাকলে Customer Mobile দিতে হবে।";
+    return;
+  }
+
+  if (due > 0 && !isValidBdPhone(customerPhone)) {
+    editSaleMsg.className = "saleMsg bad";
+    editSaleMsg.textContent = "সঠিক Mobile Number দিন। যেমন: 01712345678";
+    return;
+  }
+
+  const type = paid === 0 ? "DUE" : due > 0 ? "PARTIAL" : "CASH";
+  const batch = writeBatch(db);
+  const user = auth.currentUser;
+
+  try {
+    // Update the sale itself.
+    batch.update(
+      doc(db, "sales", id),
+      {
+        date,
+        customerName: customer,
+        customerPhone: customerPhone || "",
+        total,
+        paid,
+        due,
+        paymentType: type,
+        note,
+        updatedBy: user.uid,
+        updatedAt: serverTimestamp()
+      }
+    );
+
+    // Replace the related due document deterministically.
+    const dueRef = doc(db, "customer_due_transactions", id);
+    if (due > 0) {
+      batch.set(dueRef, {
+        customerName: customer,
+        customerPhone: customerPhone,
+        type: "SALE_DUE",
+        amount: due,
+        saleId: id,
+        note,
+        createdBy: user.uid,
+        updatedBy: user.uid,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } else {
+      batch.delete(dueRef);
+    }
+
+    // Replace the related cash document deterministically.
+    const cashRef = doc(db, "cash_transactions", id);
+    if (paid > 0) {
+      batch.set(cashRef, {
+        type: "SALE",
+        customerName: customer,
+        customerPhone: customerPhone || "",
+        amount: paid,
+        saleId: id,
+        note,
+        createdBy: user.uid,
+        updatedBy: user.uid,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } else {
+      batch.delete(cashRef);
+    }
+
+    await batch.commit();
+
+    editSaleMsg.className = "saleMsg ok";
+    editSaleMsg.textContent = "✓ বিক্রয় আপডেট হয়েছে।";
+
+    await loadRecentSales();
+    setTimeout(closeSaleEdit, 500);
+
+  } catch (error) {
+    console.error("EDIT SALE ERROR:", error);
+    editSaleMsg.className = "saleMsg bad";
+    editSaleMsg.textContent =
+      "Firebase Error: " +
+      (error?.code ? error.code + " — " : "") +
+      (error?.message || "Edit করা যায়নি।");
+  }
+});
+
+async function deleteSale(id){
+  if ((document.getElementById("role").textContent || "").toUpperCase() !== "ADMIN") {
+    return;
+  }
+
+  if (!confirm("এই বিক্রয়টি Delete করতে চান?\nএর সাথে Cash ও Due হিসাবও মুছে যাবে।")) {
+    return;
+  }
+
+  try {
+    const batch = writeBatch(db);
+
+    batch.delete(doc(db, "sales", id));
+    batch.delete(doc(db, "customer_due_transactions", id));
+    batch.delete(doc(db, "cash_transactions", id));
+
+    await batch.commit();
+
+    await loadRecentSales();
+
+    saleMessage.className = "saleMsg ok";
+    saleMessage.textContent = "✓ বিক্রয় ও সংশ্লিষ্ট হিসাব Delete হয়েছে।";
+
+  } catch (error) {
+    console.error("DELETE SALE ERROR:", error);
+
+    saleMessage.className = "saleMsg bad";
+    saleMessage.textContent =
+      "Firebase Error: " +
+      (error?.code ? error.code + " — " : "") +
+      (error?.message || "Delete করা যায়নি।");
+  }
+}
+
+function escapeHtml(value){
+  return String(value).replace(
+    /[&<>"']/g,
+    m => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[m])
+  );
+}
+
+function openSales(){
+  dashboardContent.style.display="none";
+  dueView.classList.remove("show");
+  salesView.classList.add("show");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  navSales.classList.add("active");
+  loadRecentSales();
+}
+function openDashboard(){
+  salesView.classList.remove("show");
+  dashboardContent.style.display="";
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  navDashboard.classList.add("active");
+}
+navSales.addEventListener("click",openSales);
+backDashboard.addEventListener("click",openDashboard);
+navDashboard.addEventListener("click",openDashboard);
+
+// 🔒 Prevent double save
+let saleSaveInProgress = false;
+
+function normalizeBdPhone(phone){
+  let p = String(phone || "").trim();
+
+  // Remove spaces, hyphens and parentheses.
+  p = p.replace(/[\s\-()]/g, "");
+
+  // +8801712345678 -> 01712345678
+  if (/^\+8801[3-9]\d{8}$/.test(p)) {
+    return "0" + p.slice(4);
+  }
+
+  // 8801712345678 -> 01712345678
+  if (/^8801[3-9]\d{8}$/.test(p)) {
+    return "0" + p.slice(3);
+  }
+
+  // 01712345678
+  if (/^01[3-9]\d{8}$/.test(p)) {
+    return p;
+  }
+
+  return "";
+}
+
+function isValidBdPhone(phone){
+  return normalizeBdPhone(phone) !== "";
+}
+
+function formatLedgerDate(value){
+  if(!value) return "—";
+  try{
+    const d=value.toDate ? value.toDate() : new Date(value);
+    if(Number.isNaN(d.getTime())) return String(value);
+    return d.toLocaleDateString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric"});
+  }catch(e){return "—";}
+}
+
+function formatLedgerTime(value){
+  if(!value) return "—";
+  try{
+    const d=value.toDate ? value.toDate() : new Date(value);
+    if(Number.isNaN(d.getTime())) return "—";
+    return d.toLocaleTimeString("en-BD",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){return "—";}
+}
+
+saleForm.addEventListener("submit", async e => {
+
+  e.preventDefault();
+
+  // দ্বিতীয়বার click বন্ধ
+  if (saleSaveInProgress) {
+    return;
+  }
+
+  saleSaveInProgress = true;
+
+  const button = document.querySelector(".saveSaleBtn");
+  if (!button) {
+    throw new Error("Save Sale button পাওয়া যায়নি।");
+  }
+  const oldText = button.textContent;
+
+  button.disabled = true;
+  button.textContent = "⏳ সংরক্ষণ হচ্ছে...";
+
+  try {
+
+    // =========================
+    // তথ্য নেওয়া
+    // =========================
+
+    const total =
+      Number(saleTotal.value) || 0;
+
+    const paid =
+      Number(salePaid.value) || 0;
+
+    const customer =
+      document
+        .getElementById("customerName")
+        .value
+        .trim();
+
+    const customerPhone =
+      normalizeBdPhone(
+        document
+          .getElementById("customerPhone")
+          .value
+      );
+
+    const note =
+      document
+        .getElementById("saleNote")
+        .value
+        .trim();
+
+    const date =
+      document
+        .getElementById("saleDate")
+        .value;
+
+    const user = auth.currentUser;
+
+    // =========================
+    // যাচাই
+    // =========================
+
+    if (!user) {
+      throw new Error("আগে Login করুন।");
+    }
+
+    if (total <= 0) {
+      throw new Error(
+        "মোট বিক্রয় ০-এর বেশি হতে হবে।"
+      );
+    }
+
+    if (paid < 0) {
+      throw new Error(
+        "Paid ০-এর কম হতে পারবে না।"
+      );
+    }
+
+    if (paid > total) {
+      throw new Error(
+        "Paid মোট বিক্রয়ের চেয়ে বেশি হতে পারবে না।"
+      );
+    }
+
+    const due =
+      Number((total - paid).toFixed(2));
+
+    if (due > 0 && !customer) {
+      throw new Error(
+        "বাকি হলে Customer Name দিতে হবে।"
+      );
+    }
+
+    if (due > 0 && !customerPhone) {
+      throw new Error(
+        "বাকি হলে Customer Mobile Number দিতে হবে।"
+      );
+    }
+
+    if (due > 0 && !isValidBdPhone(customerPhone)) {
+      throw new Error(
+        "সঠিক Mobile Number দিন। যেমন: 01712345678"
+      );
+    }
+
+    // =========================
+    // Payment Type
+    // =========================
+
+    const paymentType =
+      paid === 0
+        ? "DUE"
+        : due > 0
+          ? "PARTIAL"
+          : "CASH";
+
+    // =========================
+    // একই ID
+    // =========================
+
+    const saleId =
+      crypto.randomUUID();
+
+    // =========================
+    // Batch
+    // =========================
+
+    const batch = writeBatch(db);
+
+    // -------------------------
+    // Sale
+    // -------------------------
+
+    const saleRef =
+      doc(db, "sales", saleId);
+
+    batch.set(saleRef, {
+
+      date: date,
+
+      customerName: customer,
+      customerPhone: customerPhone || "",
+
+      total: total,
+
+      paid: paid,
+
+      due: due,
+
+      paymentType: paymentType,
+
+      note: note,
+
+      salesmanId: user.uid,
+
+      salesmanName:
+        document
+          .getElementById("name")
+          .textContent
+          .trim(),
+
+      createdBy: user.uid,
+
+      saleId: saleId,
+
+      createdAt:
+        serverTimestamp()
+
+    });
+
+    // -------------------------
+    // Customer Due
+    // -------------------------
+
+    if (due > 0) {
+
+      const dueRef =
+        doc(
+          db,
+          "customer_due_transactions",
+          saleId
+        );
+
+      batch.set(dueRef, {
+
+        customerName: customer,
+        customerPhone: customerPhone,
+
+        type: "SALE_DUE",
+
+        amount: due,
+
+        saleId: saleId,
+
+        note: note,
+
+        createdBy: user.uid,
+
+        createdAt:
+          serverTimestamp()
+
+      });
+    }
+
+    // -------------------------
+    // Cash
+    // -------------------------
+
+    if (paid > 0) {
+
+      const cashRef =
+        doc(
+          db,
+          "cash_transactions",
+          saleId
+        );
+
+      batch.set(cashRef, {
+
+        type: "SALE",
+        customerName: customer,
+        customerPhone: customerPhone || "",
+
+        amount: paid,
+
+        saleId: saleId,
+
+        note: note,
+
+        createdBy: user.uid,
+
+        createdAt:
+          serverTimestamp()
+
+      });
+    }
+
+    // =========================
+    // একসাথে Save
+    // =========================
+
+    await batch.commit();
+
+    // =========================
+    // সফল
+    // =========================
+
+    saleMessage.className =
+      "saleMsg ok";
+
+    saleMessage.textContent =
+      "✓ বিক্রয় সফলভাবে সংরক্ষণ হয়েছে।";
+
+    saleForm.reset();
+
+    document
+      .getElementById("saleDate")
+      .value = todayISO;
+
+    updateSalePreview();
+
+    try {
+      await loadRecentSales();
+    } catch (readError) {
+      console.warn("Recent sales refresh skipped:", readError);
+    }
+
+  } catch (error) {
+
+    console.error(
+      "SALE ERROR:",
+      error
+    );
+
+    saleMessage.className =
+      "saleMsg bad";
+
+    saleMessage.textContent =
+      "Firebase Error: " +
+      (error?.code ? error.code + " — " : "") +
+      (error?.message || "বিক্রয় সংরক্ষণ করা যায়নি।");
+
+  } finally {
+
+    // আবার Save button চালু
+    saleSaveInProgress = false;
+
+    button.disabled = false;
+
+    button.textContent = oldText;
+  }
+
+});
+
+
+// ============================================================
+// PURCHASE MODULE
+// ============================================================
+
+const purchaseView = document.getElementById("purchaseView");
+const navPurchase = document.getElementById("navPurchase");
+const backPurchaseDashboard =
+  document.getElementById("backPurchaseDashboard");
+
+const purchaseForm =
+  document.getElementById("purchaseForm");
+
+const purchaseTotal =
+  document.getElementById("purchaseTotal");
+
+const purchasePaid =
+  document.getElementById("purchasePaid");
+
+const purchaseMessage =
+  document.getElementById("purchaseMessage");
+
+const purchaseSaveBtn =
+  document.getElementById("savePurchaseBtn");
+
+const purchaseTodayISO =
+  new Date().toISOString().slice(0,10);
+
+document.getElementById("purchaseDate").value =
+  purchaseTodayISO;
+
+let purchaseSaveInProgress = false;
+
+function updatePurchasePreview(){
+  const total = Number(purchaseTotal.value) || 0;
+  const paid = Number(purchasePaid.value) || 0;
+  const due = Math.max(0, total - paid);
+
+  document.getElementById("purchaseSumTotal").textContent =
+    money(total);
+
+  document.getElementById("purchaseSumPaid").textContent =
+    money(paid);
+
+  document.getElementById("purchaseSumDue").textContent =
+    money(due);
+
+  document.getElementById("purchaseSumType").textContent =
+    paid === 0
+      ? "DUE"
+      : due > 0
+        ? "PARTIAL"
+        : "CASH";
+}
+
+purchaseTotal.addEventListener(
+  "input",
+  updatePurchasePreview
+);
+
+purchasePaid.addEventListener(
+  "input",
+  updatePurchasePreview
+);
+
+function openPurchase(){
+
+  dashboardContent.style.display = "none";
+  salesView.classList.remove("show");
+  dueView.classList.remove("show");
+  purchaseView.classList.add("show");
+
+  document
+    .querySelectorAll(".nav button")
+    .forEach(b => b.classList.remove("active"));
+
+  navPurchase.classList.add("active");
+
+  loadRecentPurchases();
+}
+
+function openPurchaseDashboard(){
+
+  purchaseView.classList.remove("show");
+  dashboardContent.style.display = "";
+
+  document
+    .querySelectorAll(".nav button")
+    .forEach(b => b.classList.remove("active"));
+
+  navDashboard.classList.add("active");
+}
+
+navPurchase.addEventListener(
+  "click",
+  openPurchase
+);
+
+backPurchaseDashboard.addEventListener(
+  "click",
+  openPurchaseDashboard
+);
+
+
+// ============================================================
+// SAVE PURCHASE — ATOMIC + DOUBLE CLICK PROTECTION
+// ============================================================
+
+purchaseForm.addEventListener(
+  "submit",
+  async e => {
+
+    e.preventDefault();
+
+    if (purchaseSaveInProgress) {
+      return;
+    }
+
+    purchaseSaveInProgress = true;
+
+    const oldText =
+      purchaseSaveBtn.textContent;
+
+    purchaseSaveBtn.disabled = true;
+    purchaseSaveBtn.style.opacity = "0.65";
+    purchaseSaveBtn.textContent =
+      "⏳ সংরক্ষণ হচ্ছে...";
+
+    purchaseMessage.className = "saleMsg";
+    purchaseMessage.textContent =
+      "ক্রয়ের হিসাব সংরক্ষণ হচ্ছে...";
+
+    try {
+
+      const total =
+        Number(purchaseTotal.value) || 0;
+
+      const paid =
+        Number(purchasePaid.value) || 0;
+
+      const supplier =
+        document
+          .getElementById("supplierName")
+          .value
+          .trim();
+
+      const note =
+        document
+          .getElementById("purchaseNote")
+          .value
+          .trim();
+
+      const date =
+        document
+          .getElementById("purchaseDate")
+          .value;
+
+      const user =
+        auth.currentUser;
+
+      if (!user) {
+        throw new Error(
+          "আগে Login করুন।"
+        );
+      }
+
+      if (total <= 0) {
+        throw new Error(
+          "মোট ক্রয় ০-এর বেশি হতে হবে।"
+        );
+      }
+
+      if (paid < 0 || paid > total) {
+        throw new Error(
+          "Paid মোট ক্রয়ের চেয়ে বেশি হতে পারবে না।"
+        );
+      }
+
+      const due =
+        Number((total - paid).toFixed(2));
+
+      if (due > 0 && !supplier) {
+        throw new Error(
+          "বাকি ক্রয়ের জন্য Supplier Name দিন।"
+        );
+      }
+
+      const paymentType =
+        paid === 0
+          ? "DUE"
+          : due > 0
+            ? "PARTIAL"
+            : "CASH";
+
+      const purchaseId =
+        crypto.randomUUID();
+
+      const batch =
+        writeBatch(db);
+
+      // Purchase document
+      batch.set(
+        doc(db, "purchases", purchaseId),
+        {
+          purchaseId,
+          date,
+          supplierName: supplier,
+          total,
+          paid,
+          due,
+          paymentType,
+          note,
+          createdBy: user.uid,
+          createdAt: serverTimestamp()
+        }
+      );
+
+      // Supplier due
+      if (due > 0) {
+
+        batch.set(
+          doc(
+            db,
+            "supplier_due_transactions",
+            purchaseId
+          ),
+          {
+            purchaseId,
+            supplierName: supplier,
+            type: "PURCHASE_DUE",
+            amount: due,
+            note,
+            createdBy: user.uid,
+            createdAt: serverTimestamp()
+          }
+        );
+      }
+
+      // Cash paid for purchase
+      if (paid > 0) {
+
+        batch.set(
+          doc(
+            db,
+            "cash_transactions",
+            purchaseId
+          ),
+          {
+            transactionId: purchaseId,
+            type: "PURCHASE",
+            amount: paid,
+            note,
+            createdBy: user.uid,
+            createdAt: serverTimestamp()
+          }
+        );
+      }
+
+      await batch.commit();
+
+      purchaseMessage.className =
+        "saleMsg ok";
+
+      purchaseMessage.textContent =
+        "✓ ক্রয় সফলভাবে সংরক্ষণ হয়েছে।";
+
+      purchaseForm.reset();
+
+      document.getElementById("purchaseDate").value =
+        purchaseTodayISO;
+
+      updatePurchasePreview();
+
+      await loadRecentPurchases();
+
+    } catch (error) {
+
+      console.error(
+        "PURCHASE ERROR:",
+        error
+      );
+
+      purchaseMessage.className =
+        "saleMsg bad";
+
+      purchaseMessage.textContent =
+        "Firebase Error: " +
+        (error?.code
+          ? error.code + " — "
+          : "") +
+        (error?.message ||
+          "ক্রয় সংরক্ষণ করা যায়নি।");
+
+    } finally {
+
+      purchaseSaveInProgress = false;
+
+      purchaseSaveBtn.disabled = false;
+      purchaseSaveBtn.style.opacity = "1";
+      purchaseSaveBtn.textContent =
+        oldText;
+    }
+  }
+);
+
+
+// ============================================================
+// RECENT PURCHASES
+// ============================================================
+
+async function loadRecentPurchases(){
+
+  const box =
+    document.getElementById(
+      "recentPurchasesBox"
+    );
+
+  box.className = "purchaseEmpty";
+  box.textContent = "লোড হচ্ছে...";
+
+  try {
+
+    const q =
+      query(
+        collection(db, "purchases"),
+        orderBy("createdAt", "desc"),
+        limit(10)
+      );
+
+    const snap =
+      await getDocs(q);
+
+    if (snap.empty) {
+
+      box.className = "purchaseEmpty";
+      box.textContent =
+        "কোনো ক্রয় এখনো নেই.";
+
+      return;
+    }
+
+    const rows =
+      snap.docs.map(d => ({
+        id: d.id,
+        ...d.data()
+      }));
+
+    const isAdmin =
+      (
+        document
+          .getElementById("role")
+          .textContent || ""
+      ).toUpperCase() === "ADMIN";
+
+    box.className = "";
+
+    box.innerHTML =
+      '<div style="overflow:auto">' +
+      '<table class="purchaseTable">' +
+      '<thead><tr>' +
+      '<th>Supplier</th>' +
+      '<th>Total</th>' +
+      '<th>Paid</th>' +
+      '<th>Due</th>' +
+      (isAdmin ? "<th>Action</th>" : "") +
+      '</tr></thead>' +
+      '<tbody>' +
+
+      rows.map(x => `
+        <tr>
+          <td>${escapeHtml(
+            x.supplierName || "Supplier"
+          )}</td>
+
+          <td>${money(x.total)}</td>
+
+          <td>${money(x.paid)}</td>
+
+          <td style="color:var(--p)">
+            ${money(x.due)}
+          </td>
+
+          ${
+            isAdmin
+              ? `
+                <td>
+                  <div class="purchaseActions">
+                    <button
+                      class="editPurchaseBtn"
+                      data-purchase-id="${escapeHtml(x.id)}">
+                      ✏️ Edit
+                    </button>
+
+                    <button
+                      class="deletePurchaseBtn"
+                      data-purchase-id="${escapeHtml(x.id)}">
+                      🗑️ Delete
+                    </button>
+                  </div>
+                </td>
+              `
+              : ""
+          }
+
+        </tr>
+      `).join("") +
+
+      "</tbody></table></div>";
+
+    if (isAdmin) {
+
+      box
+        .querySelectorAll(".editPurchaseBtn")
+        .forEach(btn => {
+
+          btn.addEventListener(
+            "click",
+            () =>
+              openPurchaseEdit(
+                btn.dataset.purchaseId,
+                rows
+              )
+          );
+        });
+
+      box
+        .querySelectorAll(".deletePurchaseBtn")
+        .forEach(btn => {
+
+          btn.addEventListener(
+            "click",
+            () =>
+              deletePurchase(
+                btn.dataset.purchaseId
+              )
+          );
+        });
+    }
+
+  } catch (error) {
+
+    console.error(
+      "LOAD PURCHASE ERROR:",
+      error
+    );
+
+    box.className =
+      "purchaseEmpty";
+
+    box.textContent =
+      "সাম্প্রতিক ক্রয় লোড করা যায়নি।";
+  }
+}
+
+
+// ============================================================
+// PURCHASE EDIT MODAL
+// ============================================================
+
+const purchaseEditModal =
+  document.createElement("div");
+
+purchaseEditModal.className =
+  "modalBack";
+
+purchaseEditModal.id =
+  "purchaseEditModal";
+
+purchaseEditModal.innerHTML = `
+  <div class="saleModal">
+
+    <div class="modalHead">
+      <div>
+        <h3 style="margin:0">
+          ✏️ ক্রয় Edit
+        </h3>
+
+        <small style="color:var(--muted)">
+          Admin only
+        </small>
+      </div>
+
+      <button
+        id="closePurchaseModal"
+        class="modalClose">
+        ×
+      </button>
+    </div>
+
+    <form id="purchaseEditForm">
+
+      <input
+        id="editPurchaseId"
+        type="hidden">
+
+      <div class="modalGrid">
+
+        <div class="modalField">
+          <label>তারিখ</label>
+          <input
+            id="editPurchaseDate"
+            type="date"
+            required>
+        </div>
+
+        <div class="modalField">
+          <label>Supplier Name</label>
+          <input
+            id="editSupplierName">
+        </div>
+
+        <div class="modalField">
+          <label>মোট ক্রয়</label>
+          <input
+            id="editPurchaseTotal"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required>
+        </div>
+
+        <div class="modalField">
+          <label>Paid</label>
+          <input
+            id="editPurchasePaid"
+            type="number"
+            min="0"
+            step="0.01"
+            required>
+        </div>
+
+      </div>
+
+      <div class="modalField">
+        <label>Note</label>
+        <textarea id="editPurchaseNote"></textarea>
+      </div>
+
+      <div
+        id="editPurchaseMsg"
+        class="saleMsg">
+      </div>
+
+      <div class="modalBtns">
+
+        <button
+          type="button"
+          id="cancelPurchaseEdit"
+          class="cancelModal">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="saveEditBtn">
+          Save Changes
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+`;
+
+document.body.appendChild(
+  purchaseEditModal
+);
+
+function openPurchaseEdit(
+  id,
+  rows
+){
+
+  if (
+    (
+      document
+        .getElementById("role")
+        .textContent || ""
+    ).toUpperCase() !== "ADMIN"
+  ){
+    return;
+  }
+
+  const item =
+    rows.find(x => x.id === id);
+
+  if (!item) return;
+
+  document.getElementById(
+    "editPurchaseId"
+  ).value = id;
+
+  document.getElementById(
+    "editPurchaseDate"
+  ).value = item.date || "";
+
+  document.getElementById(
+    "editSupplierName"
+  ).value =
+    item.supplierName || "";
+
+  document.getElementById(
+    "editPurchaseTotal"
+  ).value =
+    item.total ?? 0;
+
+  document.getElementById(
+    "editPurchasePaid"
+  ).value =
+    item.paid ?? 0;
+
+  document.getElementById(
+    "editPurchaseNote"
+  ).value =
+    item.note || "";
+
+  document.getElementById(
+    "editPurchaseMsg"
+  ).textContent = "";
+
+  purchaseEditModal.classList.add(
+    "show"
+  );
+}
+
+function closePurchaseEdit(){
+
+  purchaseEditModal.classList.remove(
+    "show"
+  );
+}
+
+document.getElementById(
+  "closePurchaseModal"
+).onclick =
+  closePurchaseEdit;
+
+document.getElementById(
+  "cancelPurchaseEdit"
+).onclick =
+  closePurchaseEdit;
+
+
+// ============================================================
+// ADMIN EDIT PURCHASE
+// ============================================================
+
+document.getElementById(
+  "purchaseEditForm"
+).addEventListener(
+  "submit",
+  async e => {
+
+    e.preventDefault();
+
+    if (
+      (
+        document
+          .getElementById("role")
+          .textContent || ""
+      ).toUpperCase() !== "ADMIN"
+    ){
+      return;
+    }
+
+    const id =
+      document.getElementById(
+        "editPurchaseId"
+      ).value;
+
+    const total =
+      Number(
+        document.getElementById(
+          "editPurchaseTotal"
+        ).value
+      ) || 0;
+
+    const paid =
+      Number(
+        document.getElementById(
+          "editPurchasePaid"
+        ).value
+      ) || 0;
+
+    const supplier =
+      document.getElementById(
+        "editSupplierName"
+      ).value.trim();
+
+    const date =
+      document.getElementById(
+        "editPurchaseDate"
+      ).value;
+
+    const note =
+      document.getElementById(
+        "editPurchaseNote"
+      ).value.trim();
+
+    const msg =
+      document.getElementById(
+        "editPurchaseMsg"
+      );
+
+    if (
+      total <= 0 ||
+      paid < 0 ||
+      paid > total
+    ){
+
+      msg.className =
+        "saleMsg bad";
+
+      msg.textContent =
+        "Total/Paid সঠিকভাবে দিন।";
+
+      return;
+    }
+
+    const due =
+      Number(
+        (total - paid).toFixed(2)
+      );
+
+    if (
+      due > 0 &&
+      !supplier
+    ){
+
+      msg.className =
+        "saleMsg bad";
+
+      msg.textContent =
+        "বাকি থাকলে Supplier Name দিতে হবে।";
+
+      return;
+    }
+
+    const paymentType =
+      paid === 0
+        ? "DUE"
+        : due > 0
+          ? "PARTIAL"
+          : "CASH";
+
+    const user =
+      auth.currentUser;
+
+    try {
+
+      const batch =
+        writeBatch(db);
+
+      // Update purchase
+      batch.update(
+        doc(db, "purchases", id),
+        {
+          date,
+          supplierName: supplier,
+          total,
+          paid,
+          due,
+          paymentType,
+          note,
+          updatedBy: user.uid,
+          updatedAt:
+            serverTimestamp()
+        }
+      );
+
+      // Replace supplier due
+      const dueRef =
+        doc(
+          db,
+          "supplier_due_transactions",
+          id
+        );
+
+      if (due > 0) {
+
+        batch.set(
+          dueRef,
+          {
+            purchaseId: id,
+            supplierName: supplier,
+            type: "PURCHASE_DUE",
+            amount: due,
+            note,
+            updatedBy: user.uid,
+            updatedAt:
+              serverTimestamp()
+          },
+          { merge:true }
+        );
+
+      } else {
+
+        batch.delete(dueRef);
+      }
+
+      // Replace cash
+      const cashRef =
+        doc(
+          db,
+          "cash_transactions",
+          id
+        );
+
+      if (paid > 0) {
+
+        batch.set(
+          cashRef,
+          {
+            transactionId: id,
+            type: "PURCHASE",
+            amount: paid,
+            note,
+            updatedBy: user.uid,
+            updatedAt:
+              serverTimestamp()
+          },
+          { merge:true }
+        );
+
+      } else {
+
+        batch.delete(cashRef);
+      }
+
+      await batch.commit();
+
+      msg.className =
+        "saleMsg ok";
+
+      msg.textContent =
+        "✓ ক্রয় আপডেট হয়েছে।";
+
+      await loadRecentPurchases();
+
+      setTimeout(
+        closePurchaseEdit,
+        500
+      );
+
+    } catch(error){
+
+      console.error(
+        "EDIT PURCHASE ERROR:",
+        error
+      );
+
+      msg.className =
+        "saleMsg bad";
+
+      msg.textContent =
+        "Firebase Error: " +
+        (
+          error?.code
+            ? error.code + " — "
+            : ""
+        ) +
+        (
+          error?.message ||
+          "Edit করা যায়নি।"
+        );
+    }
+  }
+);
+
+
+// ============================================================
+// ADMIN DELETE PURCHASE
+// ============================================================
+
+async function deletePurchase(id){
+
+  if (
+    (
+      document
+        .getElementById("role")
+        .textContent || ""
+    ).toUpperCase() !== "ADMIN"
+  ){
+    return;
+  }
+
+  if (
+    !confirm(
+      "এই ক্রয়টি Delete করতে চান?\n" +
+      "এর সাথে Cash ও Purchase Due হিসাবও মুছে যাবে।"
+    )
+  ){
+    return;
+  }
+
+  try {
+
+    const batch =
+      writeBatch(db);
+
+    batch.delete(
+      doc(db, "purchases", id)
+    );
+
+    batch.delete(
+      doc(
+        db,
+        "supplier_due_transactions",
+        id
+      )
+    );
+
+    batch.delete(
+      doc(
+        db,
+        "cash_transactions",
+        id
+      )
+    );
+
+    await batch.commit();
+
+    await loadRecentPurchases();
+
+    purchaseMessage.className =
+      "saleMsg ok";
+
+    purchaseMessage.textContent =
+      "✓ ক্রয় ও সংশ্লিষ্ট হিসাব Delete হয়েছে।";
+
+  } catch(error){
+
+    console.error(
+      "DELETE PURCHASE ERROR:",
+      error
+    );
+
+    purchaseMessage.className =
+      "saleMsg bad";
+
+    purchaseMessage.textContent =
+      "Firebase Error: " +
+      (
+        error?.code
+          ? error.code + " — "
+          : ""
+      ) +
+      (
+        error?.message ||
+        "Delete করা যায়নি।"
+      );
+  }
+}
+
+
+
+// ============================================================
+// EXPENSE MODULE
+// ============================================================
+
+const expenseView =
+  document.getElementById("expenseView");
+
+const navExpense =
+  document.getElementById("navExpense");
+
+const backExpenseDashboard =
+  document.getElementById(
+    "backExpenseDashboard"
+  );
+
+const expenseForm =
+  document.getElementById("expenseForm");
+
+const expenseAmount =
+  document.getElementById("expenseAmount");
+
+const expenseMessage =
+  document.getElementById("expenseMessage");
+
+const saveExpenseBtn =
+  document.getElementById("saveExpenseBtn");
+
+const expenseTodayISO =
+  new Date().toISOString().slice(0,10);
+
+document.getElementById(
+  "expenseDate"
+).value = expenseTodayISO;
+
+let expenseSaveInProgress = false;
+
+
+// ============================================================
+// PREVIEW
+// ============================================================
+
+expenseAmount.addEventListener(
+  "input",
+  () => {
+
+    const amount =
+      Number(expenseAmount.value) || 0;
+
+    document.getElementById(
+      "expenseSumAmount"
+    ).textContent =
+      money(amount);
+  }
+);
+
+
+// ============================================================
+// OPEN EXPENSE
+// ============================================================
+
+function openExpense(){
+
+  dashboardContent.style.display = "none";
+
+  salesView.classList.remove("show");
+  purchaseView.classList.remove("show");
+
+  expenseView.classList.add("show");
+
+  document
+    .querySelectorAll(".nav button")
+    .forEach(b =>
+      b.classList.remove("active")
+    );
+
+  navExpense.classList.add("active");
+
+  loadRecentExpenses();
+}
+
+
+function openExpenseDashboard(){
+
+  expenseView.classList.remove(
+    "show"
+  );
+
+  dashboardContent.style.display =
+    "";
+
+  document
+    .querySelectorAll(".nav button")
+    .forEach(b =>
+      b.classList.remove("active")
+    );
+
+  navDashboard.classList.add(
+    "active"
+  );
+}
+
+
+navExpense.addEventListener(
+  "click",
+  openExpense
+);
+
+backExpenseDashboard.addEventListener(
+  "click",
+  openExpenseDashboard
+);
+
+
+// ============================================================
+// SAVE EXPENSE
+// ADMIN ONLY
+// ATOMIC + DOUBLE CLICK PROTECTION
+// ============================================================
+
+expenseForm.addEventListener(
+  "submit",
+  async e => {
+
+    e.preventDefault();
+
+    if (
+      (
+        document
+          .getElementById("role")
+          .textContent || ""
+      ).toUpperCase() !== "ADMIN"
+    ){
+
+      expenseMessage.className =
+        "saleMsg bad";
+
+      expenseMessage.textContent =
+        "শুধু Admin খরচ যোগ করতে পারবেন।";
+
+      return;
+    }
+
+    if (expenseSaveInProgress) {
+      return;
+    }
+
+    expenseSaveInProgress = true;
+
+    const oldText =
+      saveExpenseBtn.textContent;
+
+    saveExpenseBtn.disabled = true;
+
+    saveExpenseBtn.style.opacity =
+      "0.65";
+
+    saveExpenseBtn.textContent =
+      "⏳ সংরক্ষণ হচ্ছে...";
+
+    expenseMessage.className =
+      "saleMsg";
+
+    expenseMessage.textContent =
+      "খরচ সংরক্ষণ হচ্ছে...";
+
+    try {
+
+      const user =
+        auth.currentUser;
+
+      if (!user) {
+        throw new Error(
+          "আগে Login করুন।"
+        );
+      }
+
+      const date =
+        document
+          .getElementById(
+            "expenseDate"
+          )
+          .value;
+
+      const name =
+        document
+          .getElementById(
+            "expenseName"
+          )
+          .value
+          .trim();
+
+      const amount =
+        Number(
+          expenseAmount.value
+        ) || 0;
+
+      const note =
+        document
+          .getElementById(
+            "expenseNote"
+          )
+          .value
+          .trim();
+
+      if (!name) {
+        throw new Error(
+          "খরচের নাম দিন।"
+        );
+      }
+
+      if (amount <= 0) {
+        throw new Error(
+          "Amount ০-এর বেশি হতে হবে।"
+        );
+      }
+
+      const expenseId =
+        crypto.randomUUID();
+
+      const batch =
+        writeBatch(db);
+
+      // -------------------------
+      // EXPENSE
+      // -------------------------
+
+      batch.set(
+        doc(
+          db,
+          "expenses",
+          expenseId
+        ),
+        {
+          expenseId,
+          date,
+          name,
+          amount,
+          note,
+          createdBy: user.uid,
+          createdAt:
+            serverTimestamp()
+        }
+      );
+
+      // -------------------------
+      // CASH OUT
+      // -------------------------
+
+      batch.set(
+        doc(
+          db,
+          "cash_transactions",
+          expenseId
+        ),
+        {
+          transactionId:
+            expenseId,
+
+          type:
+            "EXPENSE",
+
+          amount,
+
+          note,
+
+          expenseName:
+            name,
+
+          createdBy:
+            user.uid,
+
+          createdAt:
+            serverTimestamp()
+        }
+      );
+
+      // -------------------------
+      // ATOMIC SAVE
+      // -------------------------
+
+      await batch.commit();
+
+      expenseMessage.className =
+        "saleMsg ok";
+
+      expenseMessage.textContent =
+        "✓ খরচ সফলভাবে সংরক্ষণ হয়েছে।";
+
+      expenseForm.reset();
+
+      document.getElementById(
+        "expenseDate"
+      ).value =
+        expenseTodayISO;
+
+      document.getElementById(
+        "expenseSumAmount"
+      ).textContent =
+        money(0);
+
+      await loadRecentExpenses();
+
+    } catch(error){
+
+      console.error(
+        "EXPENSE ERROR:",
+        error
+      );
+
+      expenseMessage.className =
+        "saleMsg bad";
+
+      expenseMessage.textContent =
+        "Firebase Error: " +
+        (
+          error?.code
+            ? error.code + " — "
+            : ""
+        ) +
+        (
+          error?.message ||
+          "খরচ সংরক্ষণ করা যায়নি।"
+        );
+
+    } finally {
+
+      expenseSaveInProgress =
+        false;
+
+      saveExpenseBtn.disabled =
+        false;
+
+      saveExpenseBtn.style.opacity =
+        "1";
+
+      saveExpenseBtn.textContent =
+        oldText;
+    }
+  }
+);
+
+
+// ============================================================
+// RECENT EXPENSES
+// ============================================================
+
+async function loadRecentExpenses(){
+
+  const box =
+    document.getElementById(
+      "recentExpensesBox"
+    );
+
+  box.className =
+    "expenseEmpty";
+
+  box.textContent =
+    "লোড হচ্ছে...";
+
+  try {
+
+    const q =
+      query(
+        collection(
+          db,
+          "expenses"
+        ),
+        orderBy(
+          "createdAt",
+          "desc"
+        ),
+        limit(10)
+      );
+
+    const snap =
+      await getDocs(q);
+
+    if (snap.empty){
+
+      box.className =
+        "expenseEmpty";
+
+      box.textContent =
+        "কোনো খরচ এখনো নেই।";
+
+      return;
+    }
+
+    const rows =
+      snap.docs.map(
+        d => ({
+          id:d.id,
+          ...d.data()
+        })
+      );
+
+    const isAdmin =
+      (
+        document
+          .getElementById(
+            "role"
+          )
+          .textContent || ""
+      ).toUpperCase() ===
+      "ADMIN";
+
+    box.className = "";
+
+    box.innerHTML =
+      '<div style="overflow:auto">' +
+      '<table class="expenseTable">' +
+
+      '<thead><tr>' +
+      '<th>খরচ</th>' +
+      '<th>Amount</th>' +
+      '<th>Note</th>' +
+      (
+        isAdmin
+          ? "<th>Action</th>"
+          : ""
+      ) +
+      '</tr></thead>' +
+
+      '<tbody>' +
+
+      rows.map(x => `
+
+        <tr>
+
+          <td>
+            ${escapeHtml(
+              x.name || "Expense"
+            )}
+          </td>
+
+          <td>
+            ${money(x.amount)}
+          </td>
+
+          <td>
+            ${escapeHtml(
+              x.note || ""
+            )}
+          </td>
+
+          ${
+            isAdmin
+              ? `
+                <td>
+                  <div class="expenseActions">
+
+                    <button
+                      class="editExpenseBtn"
+                      data-expense-id="${escapeHtml(x.id)}">
+                      ✏️ Edit
+                    </button>
+
+                    <button
+                      class="deleteExpenseBtn"
+                      data-expense-id="${escapeHtml(x.id)}">
+                      🗑️ Delete
+                    </button>
+
+                  </div>
+                </td>
+              `
+              : ""
+          }
+
+        </tr>
+
+      `).join("") +
+
+      '</tbody>' +
+      '</table>' +
+      '</div>';
+
+    if (isAdmin){
+
+      box
+        .querySelectorAll(
+          ".editExpenseBtn"
+        )
+        .forEach(btn => {
+
+          btn.addEventListener(
+            "click",
+            () =>
+              openExpenseEdit(
+                btn.dataset.expenseId,
+                rows
+              )
+          );
+        });
+
+      box
+        .querySelectorAll(
+          ".deleteExpenseBtn"
+        )
+        .forEach(btn => {
+
+          btn.addEventListener(
+            "click",
+            () =>
+              deleteExpense(
+                btn.dataset.expenseId
+              )
+          );
+        });
+    }
+
+  } catch(error){
+
+    console.error(
+      "LOAD EXPENSE ERROR:",
+      error
+    );
+
+    box.className =
+      "expenseEmpty";
+
+    box.textContent =
+      "সাম্প্রতিক খরচ লোড করা যায়নি।";
+  }
+}
+
+
+// ============================================================
+// EXPENSE EDIT MODAL
+// ============================================================
+
+const expenseEditModal =
+  document.createElement(
+    "div"
+  );
+
+expenseEditModal.className =
+  "modalBack";
+
+expenseEditModal.id =
+  "expenseEditModal";
+
+expenseEditModal.innerHTML = `
+
+  <div class="saleModal">
+
+    <div class="modalHead">
+
+      <div>
+        <h3 style="margin:0">
+          ✏️ খরচ Edit
+        </h3>
+
+        <small style="color:var(--muted)">
+          Admin only
+        </small>
+      </div>
+
+      <button
+        id="closeExpenseModal"
+        class="modalClose">
+        ×
+      </button>
+
+    </div>
+
+    <form id="expenseEditForm">
+
+      <input
+        id="editExpenseId"
+        type="hidden">
+
+      <div class="modalGrid">
+
+        <div class="modalField">
+
+          <label>তারিখ</label>
+
+          <input
+            id="editExpenseDate"
+            type="date"
+            required>
+
+        </div>
+
+        <div class="modalField">
+
+          <label>খরচের নাম</label>
+
+          <input
+            id="editExpenseName"
+            required>
+
+        </div>
+
+        <div class="modalField">
+
+          <label>Amount</label>
+
+          <input
+            id="editExpenseAmount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required>
+
+        </div>
+
+      </div>
+
+      <div class="modalField">
+
+        <label>Note</label>
+
+        <textarea
+          id="editExpenseNote">
+        </textarea>
+
+      </div>
+
+      <div
+        id="editExpenseMsg"
+        class="saleMsg">
+      </div>
+
+      <div class="modalBtns">
+
+        <button
+          type="button"
+          id="cancelExpenseEdit"
+          class="cancelModal">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="saveEditBtn">
+          Save Changes
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+`;
+
+document.body.appendChild(
+  expenseEditModal
+);
+
+
+function openExpenseEdit(
+  id,
+  rows
+){
+
+  if (
+    (
+      document
+        .getElementById(
+          "role"
+        )
+        .textContent || ""
+    ).toUpperCase() !==
+    "ADMIN"
+  ){
+    return;
+  }
+
+  const item =
+    rows.find(
+      x => x.id === id
+    );
+
+  if (!item) return;
+
+  document.getElementById(
+    "editExpenseId"
+  ).value = id;
+
+  document.getElementById(
+    "editExpenseDate"
+  ).value =
+    item.date || "";
+
+  document.getElementById(
+    "editExpenseName"
+  ).value =
+    item.name || "";
+
+  document.getElementById(
+    "editExpenseAmount"
+  ).value =
+    item.amount ?? 0;
+
+  document.getElementById(
+    "editExpenseNote"
+  ).value =
+    item.note || "";
+
+  document.getElementById(
+    "editExpenseMsg"
+  ).textContent = "";
+
+  expenseEditModal.classList.add(
+    "show"
+  );
+}
+
+
+function closeExpenseEdit(){
+
+  expenseEditModal.classList.remove(
+    "show"
+  );
+}
+
+
+document.getElementById(
+  "closeExpenseModal"
+).onclick =
+  closeExpenseEdit;
+
+document.getElementById(
+  "cancelExpenseEdit"
+).onclick =
+  closeExpenseEdit;
+
+
+// ============================================================
+// ADMIN EDIT EXPENSE
+// ============================================================
+
+document.getElementById(
+  "expenseEditForm"
+).addEventListener(
+  "submit",
+  async e => {
+
+    e.preventDefault();
+
+    if (
+      (
+        document
+          .getElementById(
+            "role"
+          )
+          .textContent || ""
+      ).toUpperCase() !==
+      "ADMIN"
+    ){
+      return;
+    }
+
+    const id =
+      document.getElementById(
+        "editExpenseId"
+      ).value;
+
+    const date =
+      document.getElementById(
+        "editExpenseDate"
+      ).value;
+
+    const name =
+      document.getElementById(
+        "editExpenseName"
+      ).value.trim();
+
+    const amount =
+      Number(
+        document.getElementById(
+          "editExpenseAmount"
+        ).value
+      ) || 0;
+
+    const note =
+      document.getElementById(
+        "editExpenseNote"
+      ).value.trim();
+
+    const msg =
+      document.getElementById(
+        "editExpenseMsg"
+      );
+
+    if (!name){
+
+      msg.className =
+        "saleMsg bad";
+
+      msg.textContent =
+        "খরচের নাম দিন।";
+
+      return;
+    }
+
+    if (amount <= 0){
+
+      msg.className =
+        "saleMsg bad";
+
+      msg.textContent =
+        "Amount ০-এর বেশি হতে হবে।";
+
+      return;
+    }
+
+    const user =
+      auth.currentUser;
+
+    try {
+
+      const batch =
+        writeBatch(db);
+
+      // Update expense
+      batch.update(
+        doc(
+          db,
+          "expenses",
+          id
+        ),
+        {
+          date,
+          name,
+          amount,
+          note,
+          updatedBy:
+            user.uid,
+          updatedAt:
+            serverTimestamp()
+        }
+      );
+
+      // Update matching cash transaction
+      batch.set(
+        doc(
+          db,
+          "cash_transactions",
+          id
+        ),
+        {
+          transactionId:
+            id,
+
+          type:
+            "EXPENSE",
+
+          amount,
+
+          note,
+
+          expenseName:
+            name,
+
+          updatedBy:
+            user.uid,
+
+          updatedAt:
+            serverTimestamp()
+        },
+        {
+          merge:true
+        }
+      );
+
+      await batch.commit();
+
+      msg.className =
+        "saleMsg ok";
+
+      msg.textContent =
+        "✓ খরচ আপডেট হয়েছে।";
+
+      await loadRecentExpenses();
+
+      setTimeout(
+        closeExpenseEdit,
+        500
+      );
+
+    } catch(error){
+
+      console.error(
+        "EDIT EXPENSE ERROR:",
+        error
+      );
+
+      msg.className =
+        "saleMsg bad";
+
+      msg.textContent =
+        "Firebase Error: " +
+        (
+          error?.code
+            ? error.code + " — "
+            : ""
+        ) +
+        (
+          error?.message ||
+          "Edit করা যায়নি।"
+        );
+    }
+  }
+);
+
+
+// ============================================================
+// ADMIN DELETE EXPENSE
+// ============================================================
+
+async function deleteExpense(id){
+
+  if (
+    (
+      document
+        .getElementById(
+          "role"
+        )
+        .textContent || ""
+    ).toUpperCase() !==
+    "ADMIN"
+  ){
+    return;
+  }
+
+  if (
+    !confirm(
+      "এই খরচটি Delete করতে চান?\n" +
+      "এর Cash transaction-ও মুছে যাবে।"
+    )
+  ){
+    return;
+  }
+
+  try {
+
+    const batch =
+      writeBatch(db);
+
+    batch.delete(
+      doc(
+        db,
+        "expenses",
+        id
+      )
+    );
+
+    batch.delete(
+      doc(
+        db,
+        "cash_transactions",
+        id
+      )
+    );
+
+    await batch.commit();
+
+    await loadRecentExpenses();
+
+    expenseMessage.className =
+      "saleMsg ok";
+
+    expenseMessage.textContent =
+      "✓ খরচ ও Cash transaction Delete হয়েছে।";
+
+  } catch(error){
+
+    console.error(
+      "DELETE EXPENSE ERROR:",
+      error
+    );
+
+    expenseMessage.className =
+      "saleMsg bad";
+
+    expenseMessage.textContent =
+      "Firebase Error: " +
+      (
+        error?.code
+          ? error.code + " — "
+          : ""
+      ) +
+      (
+        error?.message ||
+        "Delete করা যায়নি।"
+      );
+  }
+}
+
+
+
+// ============================================================
+// CASH MODULE
+// ============================================================
+
+const cashView = document.getElementById("cashView");
+const navCash = document.getElementById("navCash");
+const backCashDashboard = document.getElementById("backCashDashboard");
+const cashMessage = document.getElementById("cashMessage");
+
+function openCash(){
+  dashboardContent.style.display="none";
+  salesView.classList.remove("show");
+  purchaseView.classList.remove("show");
+  expenseView.classList.remove("show");
+  dueView.classList.remove("show");
+  supplierDueView.classList.remove("show");
+  cashView.classList.add("show");
+
+  document.querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+
+  navCash.classList.add("active");
+  loadCashTransactions();
+}
+
+function closeCash(){
+  cashView.classList.remove("show");
+  dashboardContent.style.display="";
+  document.querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+  navDashboard.classList.add("active");
+}
+
+navCash.addEventListener("click",openCash);
+backCashDashboard.addEventListener("click",closeCash);
+
+function cashAmount(value){
+  return money(Math.abs(Number(value)||0));
+}
+
+async function loadCashTransactions(){
+  const box=document.getElementById("cashTransactionsBox");
+  box.className="cashEmpty";
+  box.textContent="লোড হচ্ছে...";
+
+  try{
+    const q=query(
+      collection(db,"cash_transactions"),
+      orderBy("createdAt","desc"),
+      limit(100)
+    );
+
+    const snap=await getDocs(q);
+    let cashIn=0;
+    let cashOut=0;
+    const rows=[];
+
+    snap.docs.forEach(d=>{
+      const x={id:d.id,...d.data()};
+
+      // Deleted transactions must not appear in the list
+      // and must not affect Cash Balance.
+      if(x.isDeleted === true) return;
+
+      const amount=Number(x.amount)||0;
+      const isOut=["PURCHASE","EXPENSE","SUPPLIER_DUE_PAYMENT","CASH_OUT"].includes(x.type);
+
+      if(isOut) cashOut+=amount;
+      else cashIn+=amount;
+
+      rows.push({...x,isOut});
+    });
+
+    document.getElementById("cashInTotal").textContent=money(cashIn);
+    document.getElementById("cashOutTotal").textContent=money(cashOut);
+    document.getElementById("cashBalance").textContent=money(cashIn-cashOut);
+
+    if(!rows.length){
+      box.className="cashEmpty";
+      box.textContent="কোনো Cash transaction নেই।";
+      return;
+    }
+
+    const isAdmin=(document.getElementById("role").textContent||"").toUpperCase()==="ADMIN";
+
+    box.className="";
+    box.innerHTML=
+      '<div style="overflow:auto"><table class="cashTable"><thead><tr>'+
+      '<th>Type</th><th>Amount</th><th>Direction</th><th>Note</th>'+
+      (isAdmin?'<th>Action</th>':'')+
+      '</tr></thead><tbody>'+
+      rows.map(x=>`
+        <tr>
+          <td>${escapeHtml(x.type||"CASH")}</td>
+          <td>${cashAmount(x.amount)}</td>
+          <td class="${x.isOut?'cashOut':'cashIn'}">${x.isOut?'OUT':'IN'}</td>
+          <td>${escapeHtml(x.note||x.expenseName||"")}</td>
+          ${isAdmin?`<td><button class="deleteCashBtn" data-cash-id="${escapeHtml(x.id)}">🗑️ Delete</button></td>`:''}
+        </tr>
+      `).join("")+
+      '</tbody></table></div>';
+
+    if(isAdmin){
+      box.querySelectorAll(".deleteCashBtn").forEach(btn=>{
+        btn.addEventListener("click",()=>deleteCashTransaction(btn.dataset.cashId));
+      });
+    }
+
+  }catch(error){
+    console.error("CASH LOAD ERROR:",error);
+    box.className="cashEmpty";
+    box.textContent="Cash হিসাব লোড করা যায়নি।";
+  }
+}
+
+// Admin-only manual cash adjustment.
+// Sales/Purchase/Expense already create their own cash transactions.
+document.getElementById("cashAdjustForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  if((document.getElementById("role").textContent||"").toUpperCase()!=="ADMIN"){
+    cashMessage.className="saleMsg bad";
+    cashMessage.textContent="শুধু Admin Cash Adjustment করতে পারবেন।";
+    return;
+  }
+
+  const amount=Number(document.getElementById("cashAdjustAmount").value)||0;
+  const type=document.getElementById("cashAdjustType").value;
+  const note=document.getElementById("cashAdjustNote").value.trim();
+  const user=auth.currentUser;
+
+  if(!user){return;}
+  if(amount<=0){
+    cashMessage.className="saleMsg bad";
+    cashMessage.textContent="Amount ০-এর বেশি হতে হবে।";
+    return;
+  }
+
+  try{
+    const id=crypto.randomUUID();
+
+    await setDoc(doc(db,"cash_transactions",id),{
+      transactionId:id,
+      type,
+      amount,
+      note,
+      createdBy:user.uid,
+      createdAt:serverTimestamp()
+    });
+
+    cashMessage.className="saleMsg ok";
+    cashMessage.textContent="✓ Cash Adjustment সংরক্ষণ হয়েছে।";
+
+    document.getElementById("cashAdjustForm").reset();
+    await loadCashTransactions();
+
+  }catch(error){
+    console.error("CASH ADJUST ERROR:",error);
+    cashMessage.className="saleMsg bad";
+    cashMessage.textContent=
+      "Firebase Error: "+
+      (error?.code?error.code+" — ":"")+
+      (error?.message||"Cash save করা যায়নি।");
+  }
+});
+
+async function deleteCashTransaction(id){
+
+  if((document.getElementById("role").textContent||"").toUpperCase()!=="ADMIN"){
+    cashMessage.className="saleMsg bad";
+    cashMessage.textContent="শুধু Admin Cash transaction Delete করতে পারবেন।";
+    return;
+  }
+
+  if(!confirm("এই Cash transaction Delete করতে চান?")) return;
+
+  try{
+    const transactionRef=doc(db,"cash_transactions",id);
+    const transactionSnap=await getDoc(transactionRef);
+
+    if(!transactionSnap.exists()){
+      throw new Error("Cash transaction পাওয়া যায়নি।");
+    }
+
+    const data=transactionSnap.data();
+    if(data.isDeleted === true){
+      cashMessage.className="saleMsg bad";
+      cashMessage.textContent="এই transaction ইতিমধ্যে Delete করা হয়েছে।";
+      await loadCashTransactions();
+      return;
+    }
+
+    // Keep accounting-safe behavior: source transactions are not
+    // physically deleted from Cash. They are soft-deleted so audit
+    // history remains available. Manual CASH_IN/CASH_OUT is deleted
+    // physically because it is an independent adjustment.
+    const type=String(data.type||"").toUpperCase();
+    const protectedTypes=[
+      "SALE",
+      "PURCHASE",
+      "EXPENSE",
+      "CUSTOMER_DUE_COLLECTION",
+      "SUPPLIER_DUE_PAYMENT"
+    ];
+
+    if(protectedTypes.includes(type)){
+      await setDoc(transactionRef,{
+        isDeleted:true,
+        deletedBy:auth.currentUser.uid,
+        deletedAt:serverTimestamp()
+      },{merge:true});
+
+      cashMessage.className="saleMsg ok";
+      cashMessage.textContent="✓ Cash transaction বাতিল হয়েছে। মূল হিসাব অক্ষত রাখা হয়েছে।";
+    }else{
+      await deleteDoc(transactionRef);
+
+      cashMessage.className="saleMsg ok";
+      cashMessage.textContent="✓ Cash transaction Delete হয়েছে।";
+    }
+
+    await loadCashTransactions();
+
+  }catch(error){
+    console.error("DELETE CASH ERROR:",error);
+    cashMessage.className="saleMsg bad";
+    cashMessage.textContent=
+      "Firebase Error: "+
+      (error?.code?error.code+" — ":"")+
+      (error?.message||"Cash transaction Delete করা যায়নি।");
+  }
+}
+
+
+// ============================================================
+// CUSTOMER DUE MODULE — SMART LEDGER
+// ============================================================
+
+const dueView = document.getElementById("dueView");
+const navDue = document.getElementById("navDue");
+const backDueDashboard = document.getElementById("backDueDashboard");
+const dueMessage = document.getElementById("dueMessage");
+const dueCustomerSearch = document.getElementById("dueCustomerSearch");
+const customerLedgerWrap = document.getElementById("customerLedgerWrap");
+
+let dueTransactionsCache = [];
+let dueCollectionSaving = false;
+let selectedLedgerCustomer = null;
+
+function openDue(){
+  dashboardContent.style.display="none";
+  salesView.classList.remove("show");
+  purchaseView.classList.remove("show");
+  expenseView.classList.remove("show");
+  cashView.classList.remove("show");
+  supplierDueView.classList.remove("show");
+  dueView.classList.add("show");
+
+  document.querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+  navDue.classList.add("active");
+
+  loadCustomerDue();
+}
+
+function closeDue(){
+  dueView.classList.remove("show");
+  customerLedgerWrap.style.display="none";
+  dashboardContent.style.display="";
+  document.querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+  navDashboard.classList.add("active");
+}
+
+navDue.addEventListener("click", openDue);
+backDueDashboard.addEventListener("click", closeDue);
+
+dueCustomerSearch.addEventListener("input", ()=>{
+  renderDueCustomers(dueTransactionsCache);
+});
+
+document.getElementById("closeCustomerLedger").addEventListener("click",()=>{
+  selectedLedgerCustomer=null;
+  customerLedgerWrap.style.display="none";
+  document.querySelector(".dueGrid").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+function dueIsCollection(x){
+  return String(x.type||"").toUpperCase() === "DUE_COLLECTION";
+}
+
+function dueIsSale(x){
+  return String(x.type||"").toUpperCase() === "SALE_DUE";
+}
+
+function normalizeCustomerName(name){
+  return String(name||"").trim().replace(/\s+/g," ").toLowerCase();
+}
+
+function normalizePhone(phone){
+  return String(phone||"").replace(/[^\d+]/g,"").trim();
+}
+
+function customerKey(x){
+  const phone=normalizePhone(x.customerPhone);
+  return phone ? "PHONE:"+phone : "NAME:"+normalizeCustomerName(x.customerName);
+}
+
+function customerDisplayPhone(rows){
+  const x=rows.find(r=>normalizePhone(r.customerPhone));
+  return x ? normalizePhone(x.customerPhone) : "";
+}
+
+function renderDueCustomers(rows){
+  const box=document.getElementById("dueCustomerBox");
+  const search=normalizeCustomerName(dueCustomerSearch.value);
+  const groups={};
+
+  rows.forEach(x=>{
+    if(x.isDeleted) return;
+
+    const name=String(x.customerName||"").trim();
+    if(!name) return;
+
+    const key=customerKey(x);
+
+    if(!groups[key]){
+      groups[key]={
+        key,
+        name,
+        phone:normalizePhone(x.customerPhone),
+        due:0,
+        saleDue:0,
+        collection:0,
+        rows:[]
+      };
+    }
+
+    if(!groups[key].phone && normalizePhone(x.customerPhone)){
+      groups[key].phone=normalizePhone(x.customerPhone);
+    }
+
+    groups[key].rows.push(x);
+
+    const amount=Number(x.amount)||0;
+
+    if(dueIsSale(x)){
+      groups[key].due+=amount;
+      groups[key].saleDue+=amount;
+    }else if(dueIsCollection(x)){
+      groups[key].due-=amount;
+      groups[key].collection+=amount;
+    }
+  });
+
+  const customers=Object.values(groups)
+    .map(x=>({...x,due:Number(x.due.toFixed(2))}))
+    .filter(x=>x.due>0)
+    .filter(x=>{
+      const n=normalizeCustomerName(x.name);
+      const ph=normalizePhone(x.phone);
+      return !search || n.includes(search) || ph.includes(search);
+    })
+    .sort((a,b)=>b.due-a.due);
+
+  const total=customers.reduce((sum,x)=>sum+x.due,0);
+  document.getElementById("totalCustomerDue").textContent=money(total);
+
+  if(!customers.length){
+    box.className="dueEmpty";
+    box.textContent="কোনো Customer Due নেই।";
+    return;
+  }
+
+  box.className="";
+  box.innerHTML=`
+    <div style="overflow:auto">
+      <table class="dueCustomerTable">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Mobile</th>
+            <th>নেওয়া</th>
+            <th>জমা</th>
+            <th>বর্তমান বাকি</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${customers.map(x=>`
+            <tr class="dueCustomerRow" data-key="${escapeHtml(x.key)}">
+              <td><b>${escapeHtml(x.name)}</b></td>
+              <td>${escapeHtml(x.phone||"—")}</td>
+              <td>${money(x.saleDue)}</td>
+              <td>${money(x.collection)}</td>
+              <td class="dueAmt">${money(x.due)}</td>
+              <td>
+                <div class="dueActions">
+                  <button class="collectBtn" data-customer="${escapeHtml(x.name)}" data-phone="${escapeHtml(x.phone||"")}" data-due="${x.due}">
+                    💰 জমা
+                  </button>
+                  <button class="editDueBtn ledgerOpenBtn" data-key="${escapeHtml(x.key)}">
+                    📖 খাতা
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  box.querySelectorAll(".collectBtn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.getElementById("collectionCustomer").value=btn.dataset.customer;
+      document.getElementById("collectionPhone").value=btn.dataset.phone;
+      document.getElementById("collectionAmount").value="";
+      document.getElementById("collectionAmount").focus();
+      dueMessage.className="saleMsg";
+      dueMessage.textContent=`বর্তমান বাকি: ${money(btn.dataset.due)}`;
+    });
+  });
+
+  box.querySelectorAll(".ledgerOpenBtn").forEach(btn=>{
+    btn.addEventListener("click",()=>openCustomerLedger(btn.dataset.key));
+  });
+}
+
+function openCustomerLedger(key){
+  const rows=dueTransactionsCache.filter(x=>!x.isDeleted && customerKey(x)===key);
+  if(!rows.length) return;
+
+  const first=rows[0];
+  selectedLedgerCustomer=key;
+
+  const name=first.customerName||"Customer";
+  const phone=customerDisplayPhone(rows);
+
+  document.getElementById("ledgerCustomerName").textContent=name;
+  document.getElementById("ledgerCustomerPhone").textContent=
+    "Mobile: "+(phone||"পুরোনো রেকর্ডে নম্বর নেই");
+
+  let totalDue=0,totalPaid=0;
+  rows.forEach(x=>{
+    const amount=Number(x.amount)||0;
+    if(dueIsSale(x)) totalDue+=amount;
+    if(dueIsCollection(x)) totalPaid+=amount;
+  });
+
+  document.getElementById("ledgerTotalDue").textContent=money(totalDue);
+  document.getElementById("ledgerTotalPaid").textContent=money(totalPaid);
+  document.getElementById("ledgerBalance").textContent=money(totalDue-totalPaid);
+
+  const body=document.getElementById("customerLedgerBody");
+
+  body.innerHTML=rows
+    .sort((a,b)=>{
+      const ad=a.createdAt?.seconds||0;
+      const bd=b.createdAt?.seconds||0;
+      return ad-bd;
+    })
+    .map(x=>{
+      const collection=dueIsCollection(x);
+      return `
+        <tr>
+          <td>${formatLedgerDate(x.createdAt||x.date)}</td>
+          <td>${formatLedgerTime(x.createdAt)}</td>
+          <td>${collection?"💰 টাকা জমা":"🧾 বাকি নেওয়া"}</td>
+          <td class="ledgerDue">${collection?"—":money(x.amount)}</td>
+          <td class="ledgerPaid">${collection?money(x.amount):"—"}</td>
+          <td>${escapeHtml(x.note||"")}</td>
+        </tr>
+      `;
+    }).join("");
+
+  customerLedgerWrap.style.display="block";
+  customerLedgerWrap.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function loadCustomerDue(){
+  const customerBox=document.getElementById("dueCustomerBox");
+  const txnBox=document.getElementById("dueTransactionsBox");
+
+  customerBox.className="dueEmpty";
+  customerBox.textContent="লোড হচ্ছে...";
+  txnBox.className="dueEmpty";
+  txnBox.textContent="লোড হচ্ছে...";
+
+  try{
+    const q=query(
+      collection(db,"customer_due_transactions"),
+      orderBy("createdAt","desc"),
+      limit(500)
+    );
+
+    const snap=await getDocs(q);
+
+    dueTransactionsCache=snap.docs.map(d=>({
+      id:d.id,
+      ...d.data()
+    }));
+
+    renderDueCustomers(dueTransactionsCache);
+    renderDueTransactions(dueTransactionsCache);
+
+    if(selectedLedgerCustomer){
+      openCustomerLedger(selectedLedgerCustomer);
+    }
+
+  }catch(error){
+    console.error("DUE LOAD ERROR:",error);
+    customerBox.className="dueEmpty";
+    txnBox.className="dueEmpty";
+
+    const text="Firebase Error: "+
+      (error?.code?error.code+" — ":"")+
+      (error?.message||"Due হিসাব লোড করা যায়নি।");
+
+    customerBox.textContent=text;
+    txnBox.textContent=text;
+  }
+}
+
+function renderDueTransactions(rows){
+  const box=document.getElementById("dueTransactionsBox");
+  const activeRows=rows.filter(x=>!x.isDeleted);
+
+  if(!activeRows.length){
+    box.className="dueEmpty";
+    box.textContent="কোনো Due transaction নেই।";
+    return;
+  }
+
+  const isAdmin=(document.getElementById("role").textContent||"").toUpperCase()==="ADMIN";
+
+  box.className="";
+  box.innerHTML=`
+    <div style="overflow:auto">
+      <table class="dueTxnTable">
+        <thead>
+          <tr>
+            <th>তারিখ</th>
+            <th>Customer</th>
+            <th>Mobile</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Note</th>
+            ${isAdmin?'<th>Action</th>':''}
+          </tr>
+        </thead>
+        <tbody>
+          ${activeRows.slice(0,50).map(x=>{
+            const collection=dueIsCollection(x);
+            return `
+              <tr>
+                <td>${formatLedgerDate(x.createdAt||x.date)}</td>
+                <td>${escapeHtml(x.customerName||"")}</td>
+                <td>${escapeHtml(x.customerPhone||"—")}</td>
+                <td>${collection?"জমা":"বিক্রয় বাকি"}</td>
+                <td class="${collection?'cashIn':'dueAmt'}">${money(x.amount)}</td>
+                <td>${escapeHtml(x.note||"")}</td>
+                ${isAdmin && collection?`
+                  <td>
+                    <div class="dueActions">
+                      <button class="editDueBtn" data-id="${escapeHtml(x.id)}">✏️ Edit</button>
+                      <button class="deleteDueBtn" data-id="${escapeHtml(x.id)}">🗑️ Delete</button>
+                    </div>
+                  </td>
+                `:(isAdmin?'<td>Source Sale</td>':'')}
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  if(isAdmin){
+    box.querySelectorAll(".editDueBtn").forEach(btn=>{
+      btn.addEventListener("click",()=>editDueCollection(btn.dataset.id));
+    });
+
+    box.querySelectorAll(".deleteDueBtn").forEach(btn=>{
+      btn.addEventListener("click",()=>deleteDueCollection(btn.dataset.id));
+    });
+  }
+}
+
+document.getElementById("dueCollectionForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+
+  if(dueCollectionSaving) return;
+
+  if((document.getElementById("role").textContent||"").toUpperCase()!=="ADMIN"){
+    dueMessage.className="saleMsg bad";
+    dueMessage.textContent="শুধু Admin Due Collection করতে পারবেন।";
+    return;
+  }
+
+  const customer=document.getElementById("collectionCustomer").value.trim();
+  const phone=normalizeBdPhone(
+    document.getElementById("collectionPhone").value
+  );
+  const amount=Number(document.getElementById("collectionAmount").value)||0;
+  const note=document.getElementById("collectionNote").value.trim();
+
+  if(!customer){
+    dueMessage.className="saleMsg bad";
+    dueMessage.textContent="Customer Name দিন।";
+    return;
+  }
+
+  if(!phone || !isValidBdPhone(phone)){
+    dueMessage.className="saleMsg bad";
+    dueMessage.textContent="Customer Mobile Number সঠিকভাবে দিন।";
+    return;
+  }
+
+  if(amount<=0){
+    dueMessage.className="saleMsg bad";
+    dueMessage.textContent="Amount ০-এর বেশি হতে হবে।";
+    return;
+  }
+
+  const key=normalizePhone(phone) ? "PHONE:"+normalizePhone(phone) : "NAME:"+normalizeCustomerName(customer);
+
+  // Match by phone first. This prevents two customers with same name
+  // from sharing one ledger.
+  const customerRows=dueTransactionsCache.filter(x=>
+    !x.isDeleted &&
+    customerKey(x)===key
+  );
+
+  let currentDue=0;
+  customerRows.forEach(x=>{
+    const a=Number(x.amount)||0;
+    if(dueIsSale(x)) currentDue+=a;
+    if(dueIsCollection(x)) currentDue-=a;
+  });
+  currentDue=Number(currentDue.toFixed(2));
+
+  if(currentDue<=0){
+    dueMessage.className="saleMsg bad";
+    dueMessage.textContent="এই Customer-এর কোনো বর্তমান বাকি নেই।";
+    return;
+  }
+
+  if(amount>currentDue){
+    dueMessage.className="saleMsg bad";
+    dueMessage.textContent=`বর্তমান বাকি ${money(currentDue)}। এর বেশি জমা নেওয়া যাবে না।`;
+    return;
+  }
+
+  dueCollectionSaving=true;
+  const btn=document.getElementById("saveDueCollectionBtn");
+  const old=btn.textContent;
+  btn.disabled=true;
+  btn.textContent="⏳ সংরক্ষণ হচ্ছে...";
+
+  try{
+    const user=auth.currentUser;
+    if(!user) throw new Error("আগে Login করুন।");
+
+    const id=crypto.randomUUID();
+    const batch=writeBatch(db);
+
+    batch.set(
+      doc(db,"customer_due_transactions",id),
+      {
+        customerName:customer,
+        customerPhone:phone,
+        type:"DUE_COLLECTION",
+        amount,
+        note,
+        createdBy:user.uid,
+        createdAt:serverTimestamp()
+      }
+    );
+
+    batch.set(
+      doc(db,"cash_transactions",id),
+      {
+        transactionId:id,
+        type:"CUSTOMER_DUE_COLLECTION",
+        amount,
+        customerName:customer,
+        customerPhone:phone,
+        note,
+        createdBy:user.uid,
+        createdAt:serverTimestamp()
+      }
+    );
+
+    await batch.commit();
+
+    dueMessage.className="saleMsg ok";
+    dueMessage.textContent="✓ বাকি টাকা সফলভাবে জমা হয়েছে।";
+
+    document.getElementById("dueCollectionForm").reset();
+    await loadCustomerDue();
+
+  }catch(error){
+    console.error("DUE COLLECTION ERROR:",error);
+    dueMessage.className="saleMsg bad";
+    dueMessage.textContent=
+      "Firebase Error: "+
+      (error?.code?error.code+" — ":"")+
+      (error?.message||"Due Collection সংরক্ষণ করা যায়নি।");
+  }finally{
+    dueCollectionSaving=false;
+    btn.disabled=false;
+    btn.textContent=old;
+  }
+});
+
+async function editDueCollection(id){
+  if(
+    (document.getElementById("role").textContent||"")
+      .toUpperCase() !== "ADMIN"
+  ) return;
+
+  const row = dueTransactionsCache.find(x => x.id === id);
+
+  if(!row || !dueIsCollection(row)) return;
+
+  const currentAmount = Number(row.amount) || 0;
+
+  const amountInput = prompt(
+    "জমার নতুন Amount দিন:",
+    currentAmount
+  );
+
+  if(amountInput === null) return;
+
+  const amount = Number(amountInput);
+
+  if(!Number.isFinite(amount) || amount <= 0){
+    alert("সঠিক Amount দিন।");
+    return;
+  }
+
+  const noteInput = prompt(
+    "Note:",
+    row.note || ""
+  );
+
+  if(noteInput === null) return;
+
+  // Find this customer's current balance excluding
+  // the collection transaction being edited.
+  const customerKey =
+    normalizeCustomerName(row.customerName);
+
+  let customerDue = 0;
+
+  dueTransactionsCache.forEach(x => {
+
+    if(x.isDeleted || x.id === id) return;
+
+    if(
+      normalizeCustomerName(x.customerName)
+      !== customerKey
+    ) return;
+
+    const a = Number(x.amount) || 0;
+
+    if(dueIsSale(x)){
+      customerDue += a;
+    }
+
+    if(dueIsCollection(x)){
+      customerDue -= a;
+    }
+  });
+
+  customerDue =
+    Number(customerDue.toFixed(2));
+
+  if(amount > customerDue){
+    alert(
+      "এই Customer-এর বর্তমান বাকি " +
+      money(customerDue) +
+      "। এর বেশি জমা দেওয়া যাবে না।"
+    );
+    return;
+  }
+
+  try{
+
+    const user = auth.currentUser;
+
+    if(!user){
+      throw new Error("আগে Login করুন।");
+    }
+
+    const batch = writeBatch(db);
+
+    // Update Due Collection
+    batch.update(
+      doc(
+        db,
+        "customer_due_transactions",
+        id
+      ),
+      {
+        amount,
+        note: noteInput,
+        customerName: row.customerName,
+        customerPhone:
+          row.customerPhone || "",
+        updatedBy: user.uid,
+        updatedAt:
+          serverTimestamp()
+      }
+    );
+
+    // Update matching Cash transaction
+    batch.set(
+      doc(
+        db,
+        "cash_transactions",
+        id
+      ),
+      {
+        transactionId: id,
+        type: "CUSTOMER_DUE_COLLECTION",
+        amount,
+        customerName: row.customerName,
+        customerPhone:
+          row.customerPhone || "",
+        note: noteInput,
+        updatedBy: user.uid,
+        updatedAt:
+          serverTimestamp()
+      },
+      { merge: true }
+    );
+
+    await batch.commit();
+
+    dueMessage.className =
+      "saleMsg ok";
+
+    dueMessage.textContent =
+      "✓ বাকি জমার তথ্য Edit হয়েছে।";
+
+    await loadCustomerDue();
+
+  }catch(error){
+
+    console.error(
+      "EDIT DUE COLLECTION ERROR:",
+      error
+    );
+
+    dueMessage.className =
+      "saleMsg bad";
+
+    dueMessage.textContent =
+      "Firebase Error: " +
+      (
+        error?.code
+          ? error.code + " — "
+          : ""
+      ) +
+      (
+        error?.message ||
+        "বাকি জমা Edit করা যায়নি।"
+      );
+  }
+}
+
+async function deleteDueCollection(id){
+  if((document.getElementById("role").textContent||"").toUpperCase()!=="ADMIN") return;
+
+  const row=dueTransactionsCache.find(x=>x.id===id);
+  if(!row || !dueIsCollection(row)) return;
+
+  if(!confirm(
+    `৳ ${Number(row.amount||0).toFixed(2)} Due Collection Delete করবেন?\nCash transaction-ও Delete হবে।`
+  )) return;
+
+  try{
+    const batch=writeBatch(db);
+
+    batch.delete(doc(db,"customer_due_transactions",id));
+    batch.delete(doc(db,"cash_transactions",id));
+
+    await batch.commit();
+
+    dueMessage.className="saleMsg ok";
+    dueMessage.textContent="✓ Due Collection Delete হয়েছে।";
+    await loadCustomerDue();
+
+  }catch(error){
+    console.error("DELETE DUE ERROR:",error);
+    dueMessage.className="saleMsg bad";
+    dueMessage.textContent=
+      "Firebase Error: "+
+      (error?.code?error.code+" — ":"")+
+      (error?.message||"Delete করা যায়নি।");
+  }
+}
+
+
+// ============================================================
+// SUPPLIER PURCHASE DUE MODULE
+// ============================================================
+
+const supplierDueView = document.getElementById("supplierDueView");
+const navSupplierDue = document.getElementById("navSupplierDue");
+const backSupplierDueDashboard = document.getElementById("backSupplierDueDashboard");
+const supplierDueMessage = document.getElementById("supplierDueMessage");
+const supplierDueSearch = document.getElementById("supplierDueSearch");
+
+let supplierDueTransactionsCache = [];
+let supplierPaymentSaving = false;
+
+function openSupplierDue(){
+  dashboardContent.style.display="none";
+
+  salesView.classList.remove("show");
+  purchaseView.classList.remove("show");
+  expenseView.classList.remove("show");
+  cashView.classList.remove("show");
+  dueView.classList.remove("show");
+
+  supplierDueView.classList.add("show");
+
+  document.querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+
+  navSupplierDue.classList.add("active");
+
+  loadSupplierDue();
+}
+
+function closeSupplierDue(){
+  supplierDueView.classList.remove("show");
+  dashboardContent.style.display="";
+
+  document.querySelectorAll(".nav button")
+    .forEach(b=>b.classList.remove("active"));
+
+  navDashboard.classList.add("active");
+}
+
+navSupplierDue.addEventListener("click", openSupplierDue);
+backSupplierDueDashboard.addEventListener("click", closeSupplierDue);
+
+supplierDueSearch.addEventListener("input", ()=>{
+  renderSupplierDueCustomers(supplierDueTransactionsCache);
+});
+
+function normalizeSupplierName(name){
+  return String(name||"").trim().replace(/\s+/g," ").toLowerCase();
+}
+
+function supplierIsPurchaseDue(x){
+  return String(x.type||"").toUpperCase() === "PURCHASE_DUE";
+}
+
+function supplierIsPayment(x){
+  return String(x.type||"").toUpperCase() === "SUPPLIER_DUE_PAYMENT";
+}
+
+function renderSupplierDueCustomers(rows){
+  const box = document.getElementById("supplierDueCustomerBox");
+  const search = normalizeSupplierName(supplierDueSearch.value);
+  const groups = {};
+
+  rows.forEach(x=>{
+    if(x.isDeleted) return;
+
+    const name = String(x.supplierName||"").trim();
+    if(!name) return;
+
+    const key = normalizeSupplierName(name);
+
+    if(!groups[key]){
+      groups[key] = {
+        name,
+        purchaseDue:0,
+        payment:0,
+        due:0
+      };
+    }
+
+    const amount = Number(x.amount)||0;
+
+    if(supplierIsPurchaseDue(x)){
+      groups[key].purchaseDue += amount;
+    }
+
+    if(supplierIsPayment(x)){
+      groups[key].payment += amount;
+    }
+  });
+
+  const suppliers = Object.values(groups)
+    .map(x=>({
+      ...x,
+      due:Number((x.purchaseDue-x.payment).toFixed(2))
+    }))
+    .filter(x=>x.due>0)
+    .filter(x=>!search || normalizeSupplierName(x.name).includes(search))
+    .sort((a,b)=>b.due-a.due);
+
+  const total = suppliers.reduce((sum,x)=>sum+x.due,0);
+  document.getElementById("totalSupplierDue").textContent = money(total);
+
+  if(!suppliers.length){
+    box.className="supplierDueEmpty";
+    box.textContent="কোনো Purchase Due নেই।";
+    return;
+  }
+
+  box.className="";
+  box.innerHTML=`
+    <div style="overflow:auto">
+      <table class="supplierDueTable">
+        <thead>
+          <tr>
+            <th>Supplier</th>
+            <th>ক্রয় বাকি</th>
+            <th>পরিশোধ</th>
+            <th>বর্তমান বাকি</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${suppliers.map(x=>`
+            <tr>
+              <td>${escapeHtml(x.name)}</td>
+              <td>${money(x.purchaseDue)}</td>
+              <td>${money(x.payment)}</td>
+              <td class="supplierDueAmt">${money(x.due)}</td>
+              <td>
+                <button
+                  class="supplierPayBtn"
+                  data-supplier="${escapeHtml(x.name)}"
+                  data-due="${x.due}">
+                  💵 পরিশোধ
+                </button>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  box.querySelectorAll(".supplierPayBtn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.getElementById("supplierPaymentName").value = btn.dataset.supplier;
+      document.getElementById("supplierPaymentAmount").value = "";
+      document.getElementById("supplierPaymentAmount").focus();
+
+      supplierDueMessage.className="saleMsg";
+      supplierDueMessage.textContent =
+        `বর্তমান Supplier Due: ${money(btn.dataset.due)}`;
+    });
+  });
+}
+
+async function loadSupplierDue(){
+  const supplierBox = document.getElementById("supplierDueCustomerBox");
+  const txnBox = document.getElementById("supplierDueTransactionsBox");
+
+  supplierBox.className="supplierDueEmpty";
+  supplierBox.textContent="লোড হচ্ছে...";
+
+  txnBox.className="supplierDueEmpty";
+  txnBox.textContent="লোড হচ্ছে...";
+
+  try{
+    const q = query(
+      collection(db,"supplier_due_transactions"),
+      orderBy("createdAt","desc"),
+      limit(200)
+    );
+
+    const snap = await getDocs(q);
+
+    supplierDueTransactionsCache = snap.docs.map(d=>({
+      id:d.id,
+      ...d.data()
+    }));
+
+    renderSupplierDueCustomers(supplierDueTransactionsCache);
+    renderSupplierDueTransactions(supplierDueTransactionsCache);
+
+  }catch(error){
+    console.error("SUPPLIER DUE LOAD ERROR:",error);
+
+    const text =
+      "Firebase Error: "+
+      (error?.code?error.code+" — ":"")+
+      (error?.message||"Purchase Due হিসাব লোড করা যায়নি।");
+
+    supplierBox.className="supplierDueEmpty";
+    txnBox.className="supplierDueEmpty";
+    supplierBox.textContent=text;
+    txnBox.textContent=text;
+  }
+}
+
+function renderSupplierDueTransactions(rows){
+  const box = document.getElementById("supplierDueTransactionsBox");
+
+  const activeRows = rows.filter(x=>!x.isDeleted);
+
+  if(!activeRows.length){
+    box.className="supplierDueEmpty";
+    box.textContent="কোনো Purchase Due transaction নেই।";
+    return;
+  }
+
+  const isAdmin =
+    (document.getElementById("role").textContent||"").toUpperCase()==="ADMIN";
+
+  box.className="";
+  box.innerHTML=`
+    <div style="overflow:auto">
+      <table class="supplierTxnTable">
+        <thead>
+          <tr>
+            <th>Supplier</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>তারিখ/সময়</th>
+            <th>Note</th>
+            ${isAdmin?'<th>Action</th>':''}
+          </tr>
+        </thead>
+        <tbody>
+          ${activeRows.slice(0,50).map(x=>{
+            const payment = supplierIsPayment(x);
+
+            let dateText="";
+            try{
+              if(x.createdAt?.toDate){
+                dateText=x.createdAt.toDate().toLocaleString("en-BD");
+              }
+            }catch(e){}
+
+            return `
+              <tr>
+                <td>${escapeHtml(x.supplierName||"")}</td>
+                <td>${payment?"পরিশোধ":"ক্রয় বাকি"}</td>
+                <td class="${payment?'cashOut':'supplierDueAmt'}">
+                  ${money(x.amount)}
+                </td>
+                <td>${escapeHtml(dateText)}</td>
+                <td>${escapeHtml(x.note||"")}</td>
+                ${
+                  isAdmin && payment
+                    ? `
+                      <td>
+                        <div class="supplierDueActions">
+                          <button
+                            class="editSupplierPayBtn"
+                            data-id="${escapeHtml(x.id)}">
+                            ✏️ Edit
+                          </button>
+                          <button
+                            class="deleteSupplierPayBtn"
+                            data-id="${escapeHtml(x.id)}">
+                            🗑️ Delete
+                          </button>
+                        </div>
+                      </td>
+                    `
+                    : isAdmin
+                      ? "<td>Source Purchase</td>"
+                      : ""
+                }
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  if(isAdmin){
+    box.querySelectorAll(".editSupplierPayBtn").forEach(btn=>{
+      btn.addEventListener(
+        "click",
+        ()=>editSupplierPayment(btn.dataset.id)
+      );
+    });
+
+    box.querySelectorAll(".deleteSupplierPayBtn").forEach(btn=>{
+      btn.addEventListener(
+        "click",
+        ()=>deleteSupplierPayment(btn.dataset.id)
+      );
+    });
+  }
+}
+
+
+// ============================================================
+// SUPPLIER PAYMENT SAVE
+// ============================================================
+
+document.getElementById("supplierPaymentForm").addEventListener(
+  "submit",
+  async e=>{
+    e.preventDefault();
+
+    if(supplierPaymentSaving) return;
+
+    if(
+      (document.getElementById("role").textContent||"")
+        .toUpperCase() !== "ADMIN"
+    ){
+      supplierDueMessage.className="saleMsg bad";
+      supplierDueMessage.textContent =
+        "শুধু Admin Supplier Payment করতে পারবেন।";
+      return;
+    }
+
+    const supplier =
+      document.getElementById("supplierPaymentName").value.trim();
+
+    const amount =
+      Number(
+        document.getElementById("supplierPaymentAmount").value
+      ) || 0;
+
+    const note =
+      document.getElementById("supplierPaymentNote").value.trim();
+
+    if(!supplier){
+      supplierDueMessage.className="saleMsg bad";
+      supplierDueMessage.textContent="Supplier Name দিন।";
+      return;
+    }
+
+    if(amount<=0){
+      supplierDueMessage.className="saleMsg bad";
+      supplierDueMessage.textContent="Payment Amount ০-এর বেশি হতে হবে।";
+      return;
+    }
+
+    const key=normalizeSupplierName(supplier);
+
+    let currentDue=0;
+
+    supplierDueTransactionsCache.forEach(x=>{
+      if(x.isDeleted) return;
+
+      if(
+        normalizeSupplierName(x.supplierName) !== key
+      ) return;
+
+      const a=Number(x.amount)||0;
+
+      if(supplierIsPurchaseDue(x)){
+        currentDue += a;
+      }
+
+      if(supplierIsPayment(x)){
+        currentDue -= a;
+      }
+    });
+
+    currentDue=Number(currentDue.toFixed(2));
+
+    if(amount>currentDue){
+      supplierDueMessage.className="saleMsg bad";
+      supplierDueMessage.textContent =
+        `বর্তমান Supplier Due ${money(currentDue)}। এর বেশি পরিশোধ করা যাবে না।`;
+      return;
+    }
+
+    supplierPaymentSaving=true;
+
+    const btn=document.getElementById("saveSupplierPaymentBtn");
+    const old=btn.textContent;
+
+    btn.disabled=true;
+    btn.textContent="⏳ সংরক্ষণ হচ্ছে...";
+
+    try{
+      const user=auth.currentUser;
+
+      if(!user){
+        throw new Error("আগে Login করুন।");
+      }
+
+      const id=crypto.randomUUID();
+      const batch=writeBatch(db);
+
+      // Supplier due ledger
+      batch.set(
+        doc(db,"supplier_due_transactions",id),
+        {
+          purchaseId:id,
+          supplierName:supplier,
+          type:"SUPPLIER_DUE_PAYMENT",
+          amount,
+          note,
+          createdBy:user.uid,
+          createdAt:serverTimestamp()
+        }
+      );
+
+      // Cash out
+      batch.set(
+        doc(db,"cash_transactions",id),
+        {
+          transactionId:id,
+          type:"SUPPLIER_DUE_PAYMENT",
+          amount,
+          supplierName:supplier,
+          note,
+          createdBy:user.uid,
+          createdAt:serverTimestamp()
+        }
+      );
+
+      await batch.commit();
+
+      supplierDueMessage.className="saleMsg ok";
+      supplierDueMessage.textContent =
+        "✓ Supplier Payment সফলভাবে সংরক্ষণ হয়েছে।";
+
+      document.getElementById("supplierPaymentForm").reset();
+
+      await loadSupplierDue();
+
+    }catch(error){
+      console.error("SUPPLIER PAYMENT ERROR:",error);
+
+      supplierDueMessage.className="saleMsg bad";
+      supplierDueMessage.textContent =
+        "Firebase Error: "+
+        (error?.code?error.code+" — ":"")+
+        (error?.message||"Supplier Payment সংরক্ষণ করা যায়নি।");
+
+    }finally{
+      supplierPaymentSaving=false;
+      btn.disabled=false;
+      btn.textContent=old;
+    }
+  }
+);
+
+
+// ============================================================
+// ADMIN EDIT SUPPLIER PAYMENT
+// ============================================================
+
+async function editSupplierPayment(id){
+  if(
+    (document.getElementById("role").textContent||"")
+      .toUpperCase() !== "ADMIN"
+  ) return;
+
+  const row =
+    supplierDueTransactionsCache.find(x=>x.id===id);
+
+  if(!row || !supplierIsPayment(row)) return;
+
+  const amountInput=prompt(
+    "নতুন Payment Amount দিন:",
+    Number(row.amount)||0
+  );
+
+  if(amountInput===null) return;
+
+  const amount=Number(amountInput);
+
+  if(!Number.isFinite(amount) || amount<=0){
+    alert("সঠিক Payment Amount দিন।");
+    return;
+  }
+
+  const noteInput=prompt(
+    "Note:",
+    row.note||""
+  );
+
+  if(noteInput===null) return;
+
+  const supplierKey=normalizeSupplierName(row.supplierName);
+  let otherDue=0;
+
+  supplierDueTransactionsCache.forEach(x=>{
+    if(x.isDeleted || x.id===id) return;
+
+    if(
+      normalizeSupplierName(x.supplierName)!==supplierKey
+    ) return;
+
+    const a=Number(x.amount)||0;
+
+    if(supplierIsPurchaseDue(x)){
+      otherDue += a;
+    }
+
+    if(supplierIsPayment(x)){
+      otherDue -= a;
+    }
+  });
+
+  otherDue=Number(otherDue.toFixed(2));
+
+  if(amount>otherDue){
+    alert(
+      "এই Supplier-এর বর্তমান বাকি "+
+      money(otherDue)+
+      "। এর বেশি Payment দেওয়া যাবে না।"
+    );
+    return;
+  }
+
+  try{
+    const user=auth.currentUser;
+    const batch=writeBatch(db);
+
+    batch.update(
+      doc(db,"supplier_due_transactions",id),
+      {
+        amount,
+        note:noteInput,
+        supplierName:row.supplierName,
+        updatedBy:user.uid,
+        updatedAt:serverTimestamp()
+      }
+    );
+
+    batch.set(
+      doc(db,"cash_transactions",id),
+      {
+        transactionId:id,
+        type:"SUPPLIER_DUE_PAYMENT",
+        amount,
+        supplierName:row.supplierName,
+        note:noteInput,
+        updatedBy:user.uid,
+        updatedAt:serverTimestamp()
+      },
+      {merge:true}
+    );
+
+    await batch.commit();
+
+    supplierDueMessage.className="saleMsg ok";
+    supplierDueMessage.textContent =
+      "✓ Supplier Payment Edit হয়েছে।";
+
+    await loadSupplierDue();
+
+  }catch(error){
+    console.error("EDIT SUPPLIER PAYMENT ERROR:",error);
+
+    supplierDueMessage.className="saleMsg bad";
+    supplierDueMessage.textContent =
+      "Firebase Error: "+
+      (error?.code?error.code+" — ":"")+
+      (error?.message||"Supplier Payment Edit করা যায়নি।");
+  }
+}
+
+
+// ============================================================
+// ADMIN DELETE SUPPLIER PAYMENT
+// ============================================================
+
+async function deleteSupplierPayment(id){
+  if(
+    (document.getElementById("role").textContent||"")
+      .toUpperCase() !== "ADMIN"
+  ) return;
+
+  const row =
+    supplierDueTransactionsCache.find(x=>x.id===id);
+
+  if(!row || !supplierIsPayment(row)) return;
+
+  if(
+    !confirm(
+      `৳ ${Number(row.amount||0).toFixed(2)} Supplier Payment Delete করবেন?\nCash transaction-ও Delete হবে।`
+    )
+  ) return;
+
+  try{
+    const batch=writeBatch(db);
+
+    batch.delete(
+      doc(db,"supplier_due_transactions",id)
+    );
+
+    batch.delete(
+      doc(db,"cash_transactions",id)
+    );
+
+    await batch.commit();
+
+    supplierDueMessage.className="saleMsg ok";
+    supplierDueMessage.textContent =
+      "✓ Supplier Payment Delete হয়েছে।";
+
+    await loadSupplierDue();
+
+  }catch(error){
+    console.error("DELETE SUPPLIER PAYMENT ERROR:",error);
+
+    supplierDueMessage.className="saleMsg bad";
+    supplierDueMessage.textContent =
+      "Firebase Error: "+
+      (error?.code?error.code+" — ":"")+
+      (error?.message||"Supplier Payment Delete করা যায়নি।");
+  }
+}
+
+
+// ============================================================
+// AUTH STATE — successful login হলে Dashboard দেখাবে
+// ============================================================
+onAuthStateChanged(auth, async user => {
+
+  if (!user) {
+    view.classList.add("hidden");
+    login.classList.remove("hidden");
+    return;
+  }
+
+  try {
+    let profile = {};
+
+    try {
+      const userSnap = await getDoc(
+        doc(db, "users", user.uid)
+      );
+
+      if (userSnap.exists()) {
+        profile = userSnap.data() || {};
+      }
+    } catch (profileError) {
+      console.warn("Profile read skipped:", profileError);
+    }
+
+    const displayName =
+      profile.name ||
+      user.displayName ||
+      user.email.split("@")[0];
+
+    document.getElementById("name").textContent = displayName;
+    document.getElementById("sideName").textContent = displayName;
+    document.getElementById("role").textContent =
+      profile.role || "ADMIN";
+    document.getElementById("emailTop").textContent =
+      user.email;
+
+    login.classList.add("hidden");
+    view.classList.remove("hidden");
+
+    err.textContent = "";
+
+  } catch (error) {
+
+    console.error("AUTH STATE ERROR:", error);
+
+    // Login সফল হলেও UI যেন আটকে না থাকে
+    login.classList.add("hidden");
+    view.classList.remove("hidden");
+
+  }
+});
+
+</script>
+</body>
+</html>
